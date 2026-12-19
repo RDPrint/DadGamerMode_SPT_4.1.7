@@ -1,0 +1,66 @@
+﻿# DadGamerMode (SPT 4.1.7)
+
+This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single Player Tarkov (SPT) 4.1.7** (Escape from Tarkov `0.16.9.5` / build `40743`).
+
+> **Credits & Ownership Notice**  
+> All original code and the original idea are the property of **[dvize](https://github.com/dvize/DadGamerMode)**.  
+> This fork and update exist solely to keep the mod working on SPT 4.1.7.
+
+---
+
+## Features (F12 Configuration Manager)
+
+Press **F12** in-game and look for **DadGamerMode 4.1.7** to configure:
+
+- **1. Health**
+  - **Godmode**: Invincible to all damage except fall damage.
+  - **Keep 1 Health** (`All` / `Head And Thorax`): Prevents selected body parts from dropping to zero or being destroyed.
+  - **Ignore Headshot Damage**: Negates incoming headshot damage.
+  - **Percentage Headshot Damage** / **% Damage Received Value (Only Head)** / **% Damage Received Value (All Body)**: Scale incoming damage percentages independently.
+- **2. COD**
+  - **CODMode**: Automatically regenerates body part HP over time after avoiding damage for **CODMode Heal Wait** seconds.
+  - **CODMode Bleeding Damage**: Toggle whether bleeding and fractures still apply while COD Mode is active.
+- **3. QOL**
+  - **No Falling Damage**: Removes fall damage.
+  - **Infinite Stamina / Energy / Hydration**: Prevents stamina, hands stamina, oxygen, energy, and hydration drain.
+  - **Instant Production / Instant Construction**: Instantly completes hideout item crafting (excluding Bitcoin farm/fuel) and hideout area construction/upgrades.
+  - **Enable Reload/Unload Mag Speed**: Adjust magazine load/unload time multipliers.
+  - **Enemy Damage Multiplier**: Scale damage dealt to enemies.
+  - **Item Total Weight %**: Scale total carried equipment weight.
+
+---
+
+## Installation
+
+1. Download `dvize.DadGamerMode-v4.1.7.0.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+2. Extract the archive into your SPT root directory (e.g., `D:\SPT\`) so that `dvize.DadGamerMode.dll` is placed at:
+   `BepInEx\plugins\dvize.DadGamerMode.dll`
+3. Launch the game and press **F12** to configure **DadGamerMode 4.1.7**.
+
+---
+
+## Changelog
+
+### v4.1.7.0
+- **Fix**: Renamed the plugin display name and version in BepInEx ConfigurationManager from `dvize.DadGamerMode 1.9.4` to **`DadGamerMode 4.1.7`**.
+
+### v1.9.4.0
+- Updated `TarkovVersion` check to EFT build `40743` and updated references to SPT `4.1.7` (`Assembly-CSharp.dll`, `spt-*.dll`, `BepInEx` `5.4.23.5`).
+- Updated patches and features (`ApplyDamage`, `DestroyBodyPart`, `CODMode`, `MagReloadSpeed`, `InstantConstructionPatch`, `InstantProductionPatch`, `OnWeightUpdatedPatch`) for SPT 4.1.7 APIs.
+- Fixed headshot percentage stacking, `Keep1Health` `AtMinimum` gating, framerate-independent COD regeneration, and `MagReloadSpeed` config value restoration.
+
+---
+
+## Building from Source
+
+1. Open `DadGamerMode.sln` in Visual Studio / Rider or build via MSBuild:
+   ```powershell
+   MSBuild.exe DadGamerMode.csproj /p:Configuration=Release
+   ```
+2. Reference assemblies are included in `references\` (sourced from SPT 4.1.7 / EFT `40743`).
+
+---
+
+## License
+
+MIT License — see [LICENSE.txt](LICENSE.txt). Original mod by **dvize**.

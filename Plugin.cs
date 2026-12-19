@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using SPT.Reflection.Patching;
 using BepInEx;
@@ -11,7 +11,7 @@ using VersionChecker;
 
 namespace dvize.GodModeTest
 {
-    [BepInPlugin("com.dvize.DadGamerMode", "dvize.DadGamerMode", "1.9.4")]
+    [BepInPlugin("com.dvize.DadGamerMode", "DadGamerMode", "4.1.7")]
     [BepInDependency("com.SPT.core", "4.1.0")]
     public class dadGamerPlugin : BaseUnityPlugin
     {
