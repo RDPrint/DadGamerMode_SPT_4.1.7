@@ -10,7 +10,7 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and look for **DadGamerMode 4.1.7** to configure:
+Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 
 - **1. Health**
   - **Godmode**: Invincible to all damage except fall damage.
@@ -35,14 +35,14 @@ Press **F12** in-game and look for **DadGamerMode 4.1.7** to configure:
 1. Download `DadGamerMode-v4.1.7.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory (e.g., `D:\SPT\`) so that `dvize.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\dvize.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **DadGamerMode 4.1.7**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.7**.
 
 ---
 
 ## Changelog
 
 ### v4.1.7.1
-- Changed BepInEx Mod GUID to `com.rdprint.DadGamerMode` (menu display remains **DadGamerMode 4.1.7**).
+- Changed BepInEx Mod GUID to `com.rdprint.DadGamerMode` (menu display is **RDPrint-DadGamerMode 4.1.7** per sp-mod.com naming guidelines).
 
 ### v4.1.7.0
 - **Fix**: Renamed the plugin display name and version in BepInEx ConfigurationManager from `dvize.DadGamerMode 1.9.4` to **`DadGamerMode 4.1.7`**.
