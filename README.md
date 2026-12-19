@@ -45,9 +45,6 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 - Changed BepInEx Mod GUID to `com.rdprint.DadGamerMode` (menu display is **RDPrint-DadGamerMode 4.1.7** per sp-mod.com naming guidelines).
 
 ### v4.1.7.0
-- **Fix**: Renamed the plugin display name and version in BepInEx ConfigurationManager from `dvize.DadGamerMode 1.9.4` to **`DadGamerMode 4.1.7`**.
-
-### v1.9.4.0
 - Updated `TarkovVersion` check to EFT build `40743` and updated references to SPT `4.1.7` (`Assembly-CSharp.dll`, `spt-*.dll`, `BepInEx` `5.4.23.5`).
 - Updated patches and features (`ApplyDamage`, `DestroyBodyPart`, `CODMode`, `MagReloadSpeed`, `InstantConstructionPatch`, `InstantProductionPatch`, `OnWeightUpdatedPatch`) for SPT 4.1.7 APIs.
 - Fixed headshot percentage stacking, `Keep1Health` `AtMinimum` gating, framerate-independent COD regeneration, and `MagReloadSpeed` config value restoration.
