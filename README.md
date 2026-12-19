@@ -32,7 +32,7 @@ Press **F12** in-game and look for **DadGamerMode 4.1.7** to configure:
 
 ## Installation
 
-1. Download `dvize.DadGamerMode-v4.1.7.1.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.7.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory (e.g., `D:\SPT\`) so that `dvize.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\dvize.DadGamerMode.dll`
 3. Launch the game and press **F12** to configure **DadGamerMode 4.1.7**.
