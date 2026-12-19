@@ -11,7 +11,7 @@ using VersionChecker;
 
 namespace dvize.GodModeTest
 {
-    [BepInPlugin("com.dvize.DadGamerMode", "DadGamerMode", "4.1.7")]
+    [BepInPlugin("com.rdprint.DadGamerMode", "DadGamerMode", "4.1.7")]
     [BepInDependency("com.SPT.core", "4.1.0")]
     public class dadGamerPlugin : BaseUnityPlugin
     {
