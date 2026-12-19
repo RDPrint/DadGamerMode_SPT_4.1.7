@@ -51,16 +51,6 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 
 ---
 
-## Building from Source
-
-1. Open `DadGamerMode.sln` in Visual Studio / Rider or build via MSBuild:
-   ```powershell
-   MSBuild.exe DadGamerMode.csproj /p:Configuration=Release
-   ```
-2. Reference assemblies are included in `references\` (sourced from SPT 4.1.7 / EFT `40743`).
-
----
-
 ## License
 
 MIT License — see [LICENSE.txt](LICENSE.txt). Original mod by **dvize**.
