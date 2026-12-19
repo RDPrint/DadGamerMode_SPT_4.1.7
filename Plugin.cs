@@ -6,11 +6,13 @@ using BepInEx.Configuration;
 using BepInEx.Logging;
 using dvize.DadGamerMode.Features;
 using EFT;
+using HarmonyLib;
+using VersionChecker;
 
 namespace dvize.GodModeTest
 {
-    [BepInPlugin("com.dvize.DadGamerMode", "dvize.DadGamerMode", "1.9.3")]
-    //[BepInDependency("com.SPT.core", "3.8.0")]
+    [BepInPlugin("com.dvize.DadGamerMode", "dvize.DadGamerMode", "1.9.4")]
+    [BepInDependency("com.SPT.core", "4.1.0")]
     public class dadGamerPlugin : BaseUnityPlugin
     {
         public static ConfigEntry<Boolean> Godmode
@@ -110,13 +112,22 @@ namespace dvize.GodModeTest
             get; set;
         }
 
-        internal static ManualLogSource Logger
+        internal static new ManualLogSource Logger
         {
             get; set;
         }
 
         internal void Awake()
         {
+            if (Logger == null)
+            {
+                Logger = BepInEx.Logging.Logger.CreateLogSource("DadGamerMode");
+            }
+
+            if (!TarkovVersion.CheckEftVersion(Logger, Info, Config))
+            {
+                return;
+            }
 
             Godmode = Config.Bind("1. Health", "Godmode", false, new ConfigDescription("Makes You Invincible Except for Fall Damage",
                 null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 9 }));
@@ -133,7 +144,7 @@ namespace dvize.GodModeTest
             PercentageHeadShotDamageOnly = Config.Bind("1. Health", "Percentage Headshot Damage", false, new ConfigDescription("Toggle Percentage Headshot Damage, will override all body percentage",
                 null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 5 }));
 
-            CustomHeadDamageModeVal = Config.Bind("1. Health", "% Damage Received Value (Only Head)", 100, new ConfigDescription("Set a Damage Threshold Limith and needs Percentage Headshot Damage toggled",
+            CustomHeadDamageModeVal = Config.Bind("1. Health", "% Damage Received Value (Only Head)", 100, new ConfigDescription("Set a Damage Threshold Limit and needs Percentage Headshot Damage toggled",
                 new AcceptableValueRange<int>(0, 100), new ConfigurationManagerAttributes { IsAdvanced = false, ShowRangeAsPercent = true, Order = 4 }));
 
             CustomDamageModeVal = Config.Bind("1. Health", "% Damage Received Value (All Body)", 100, new ConfigDescription("Set a Damage Threshold Limit",
@@ -161,7 +172,7 @@ namespace dvize.GodModeTest
                 null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 9 }));
 
             MaxHydrationToggle = Config.Bind("3. QOL", "Infinite Hydration", false, new ConfigDescription("Hydration never drains so no drinking",
-                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 8}));
+                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 8 }));
 
             InstantProductionEnabled = Config.Bind("3. QOL", "Instant Production", false, new ConfigDescription("Produce Items Instantly",
                 null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 7 }));
@@ -184,28 +195,25 @@ namespace dvize.GodModeTest
             totalWeightReductionPercentage = Config.Bind("3. QOL", "Item Total Weight % (100 is normal)", 100, new ConfigDescription("Percentage to reduce the items total weight. Must set before raid",
                 new AcceptableValueRange<int>(0, 100), new ConfigurationManagerAttributes { IsAdvanced = false, Order = 1 }));
 
-            if (Logger == null)
-            {
-                Logger = BepInEx.Logging.Logger.CreateLogSource("DadGamerMode");
-            }
-
             // Physical related patches to Player
             new NewGamePatch().Enable();
             new DadGamerMode.Patches.ApplyDamage().Enable();
             new DadGamerMode.Patches.DestroyBodyPartPatch().Enable();
             new DadGamerMode.Patches.OnWeightUpdatedPatch().Enable();
 
-            //instant production patches
+            // Instant production patches
             new DadGamerMode.Patches.InstantUpdatePatch().Enable();
 
-            //instant hideout upgrade patches
+            // Instant hideout upgrade patches
             new DadGamerMode.Patches.InstantConstructionPatch().Enable();
         }
 
-        
         internal class NewGamePatch : ModulePatch
         {
-            protected override MethodBase GetTargetMethod() => typeof(GameWorld).GetMethod(nameof(GameWorld.OnGameStarted));
+            protected override MethodBase GetTargetMethod()
+            {
+                return AccessTools.Method(typeof(GameWorld), "OnGameStarted");
+            }
 
             [PatchPrefix]
             private static void PatchPrefix()
@@ -219,8 +227,4 @@ namespace dvize.GodModeTest
             }
         }
     }
-
-
-
 }
-

@@ -9,6 +9,7 @@ namespace dvize.DadGamerMode.Features
     internal class NoFallingDamageComponent : MonoBehaviour
     {
         private Player player;
+
         protected static ManualLogSource Logger
         {
             get; private set;
@@ -18,7 +19,7 @@ namespace dvize.DadGamerMode.Features
         {
             if (Logger == null)
             {
-                Logger = BepInEx.Logging.Logger.CreateLogSource(nameof(NoFallingDamageComponent));
+                Logger = BepInEx.Logging.Logger.CreateLogSource("NoFallingDamageComponent");
             }
         }
 
@@ -27,8 +28,14 @@ namespace dvize.DadGamerMode.Features
             player = Singleton<GameWorld>.Instance.MainPlayer;
             Logger.LogDebug("DadGamerMode: Setting No Falling Damage");
         }
+
         private void Update()
         {
+            if (player == null || player.ActiveHealthController == null)
+            {
+                return;
+            }
+
             player.ActiveHealthController.FallSafeHeight = dadGamerPlugin.NoFallingDamage.Value ? 999999f : 1.8f;
         }
 
@@ -40,20 +47,5 @@ namespace dvize.DadGamerMode.Features
                 gameWorld.GetOrAddComponent<NoFallingDamageComponent>();
             }
         }
-
-        private static void Disable()
-        {
-            if (!dadGamerPlugin.NoFallingDamage.Value)
-            {
-                var gameWorld = Singleton<GameWorld>.Instance;
-
-                var player = gameWorld.MainPlayer;
-                Logger.LogDebug("DadGamerMode: Setting Falling Damage To Normal");
-
-                player.ActiveHealthController.FallSafeHeight = 1.8f;
-
-            }
-        }
-
     }
 }

@@ -10,6 +10,7 @@ namespace dvize.DadGamerMode.Features
     internal class EnergyComponent : MonoBehaviour
     {
         private Player player;
+
         protected static ManualLogSource Logger
         {
             get; private set;
@@ -19,22 +20,32 @@ namespace dvize.DadGamerMode.Features
         {
             if (Logger == null)
             {
-                Logger = BepInEx.Logging.Logger.CreateLogSource(nameof(EnergyComponent));
+                Logger = BepInEx.Logging.Logger.CreateLogSource("EnergyComponent");
             }
         }
 
         private void Start()
         {
             player = Singleton<GameWorld>.Instance.MainPlayer;
-            
-            player.ActiveHealthController.EnergyChangedEvent += ActiveHealthController_EnergyChangedEvent;
+            if (player != null && player.ActiveHealthController != null)
+            {
+                player.ActiveHealthController.EnergyChangedEvent += ActiveHealthController_EnergyChangedEvent;
+            }
         }
 
         private void ActiveHealthController_EnergyChangedEvent(float obj)
         {
-            if (dadGamerPlugin.MaxEnergyToggle.Value)
+            if (dadGamerPlugin.MaxEnergyToggle.Value && player != null && player.ActiveHealthController != null)
             {
                 player.ActiveHealthController.ChangeEnergy(player.ActiveHealthController.Energy.Maximum);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (player != null && player.ActiveHealthController != null)
+            {
+                player.ActiveHealthController.EnergyChangedEvent -= ActiveHealthController_EnergyChangedEvent;
             }
         }
 

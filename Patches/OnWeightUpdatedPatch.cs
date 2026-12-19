@@ -1,46 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
+﻿using System.Reflection;
 using SPT.Reflection.Patching;
-using Comfort.Common;
 using dvize.GodModeTest;
-using EFT;
 using EFT.InventoryLogic;
 using HarmonyLib;
-using UnityEngine;
 
 namespace dvize.DadGamerMode.Patches
 {
-
+    // EFT 40743 (SPT 4.1.7): EquipmentClass is EFT.InventoryLogic.InventoryEquipment and the
+    // weight calculation helper is InventoryEquipment.GetTotalWeight(IEnumerable<Slot>).
+    // Scaling the result in a postfix avoids reimplementing internal slot weight delegates.
     internal class OnWeightUpdatedPatch : ModulePatch
     {
-
         protected override MethodBase GetTargetMethod()
         {
-
-            return AccessTools.Method(typeof(EquipmentClass), nameof(EquipmentClass.method_10));
+            return AccessTools.Method(typeof(InventoryEquipment), "GetTotalWeight");
         }
 
-        [PatchPrefix]
-        internal static bool Prefix(EquipmentClass __instance, ref float __result, IEnumerable<Slot> slots)
+        [PatchPostfix]
+        internal static void Postfix(ref float __result)
         {
+            int totalWeightReduction = dadGamerPlugin.totalWeightReductionPercentage.Value;
+            if (totalWeightReduction == 100)
+            {
+                return;
+            }
 
-            //original functionality
-            __result = slots.Select(new Func<Slot, Item>(EquipmentClass.Class2102.class2102_0.method_1)).Sum(new Func<Item, float>(__instance.method_11));
-
-            // Get the total weight reduction setting
-            float totalWeightReduction = dadGamerPlugin.totalWeightReductionPercentage.Value;
-
-            // Convert it into a reduction factor: 0% -> full reduction (factor = 0), 100% -> no reduction (factor = 1)
-            float reductionFactor = totalWeightReduction / 100f;
-
-            // Apply the reduction factor
-            __result *= reductionFactor;
-
-            return false; // false to skip original method after prefix
+            // Convert percentage to factor: 0% -> 0x weight, 100% -> 1x weight
+            __result *= totalWeightReduction / 100f;
         }
     }
-
-
 }

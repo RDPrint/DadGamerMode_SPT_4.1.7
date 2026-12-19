@@ -1,4 +1,5 @@
 ﻿using System;
+using BepInEx.Logging;
 using Comfort.Common;
 using dvize.GodModeTest;
 using EFT;
@@ -8,53 +9,78 @@ namespace dvize.DadGamerMode.Features
 {
     internal class MagReloadSpeed : MonoBehaviour
     {
-        private Player player;
+        private float defaultBaseLoadTime = 0.85f;
+        private float defaultBaseUnloadTime = 0.3f;
+
+        protected static ManualLogSource Logger
+        {
+            get; private set;
+        }
+
+        private MagReloadSpeed()
+        {
+            if (Logger == null)
+            {
+                Logger = BepInEx.Logging.Logger.CreateLogSource("MagReloadSpeed");
+            }
+        }
 
         private void Start()
         {
+            if (Singleton<GlobalConfiguration>.Instantiated)
+            {
+                defaultBaseLoadTime = Singleton<GlobalConfiguration>.Instance.BaseLoadTime;
+                defaultBaseUnloadTime = Singleton<GlobalConfiguration>.Instance.BaseUnloadTime;
+            }
+
             // Subscribe to configuration change events
             dadGamerPlugin.ReloadSpeed.SettingChanged += OnReloadSpeedChanged;
             dadGamerPlugin.UnloadSpeed.SettingChanged += OnUnloadSpeedChanged;
             dadGamerPlugin.ToggleReloadUnloadSpeed.SettingChanged += OnToggleReloadUnloadSpeedChanged;
 
-            if (dadGamerPlugin.ToggleReloadUnloadSpeed.Value)
+            if (dadGamerPlugin.ToggleReloadUnloadSpeed.Value && Singleton<GlobalConfiguration>.Instantiated)
             {
-                Singleton<BackendConfigSettingsClass>.Instance.BaseLoadTime = dadGamerPlugin.ReloadSpeed.Value;
-                Singleton<BackendConfigSettingsClass>.Instance.BaseUnloadTime = dadGamerPlugin.UnloadSpeed.Value;
-            } 
+                Singleton<GlobalConfiguration>.Instance.BaseLoadTime = dadGamerPlugin.ReloadSpeed.Value;
+                Singleton<GlobalConfiguration>.Instance.BaseUnloadTime = dadGamerPlugin.UnloadSpeed.Value;
+            }
         }
+
         private void OnReloadSpeedChanged(object sender, EventArgs e)
         {
-            if (dadGamerPlugin.ToggleReloadUnloadSpeed.Value)
+            if (dadGamerPlugin.ToggleReloadUnloadSpeed.Value && Singleton<GlobalConfiguration>.Instantiated)
             {
-                Singleton<BackendConfigSettingsClass>.Instance.BaseLoadTime = dadGamerPlugin.ReloadSpeed.Value;
+                Singleton<GlobalConfiguration>.Instance.BaseLoadTime = dadGamerPlugin.ReloadSpeed.Value;
             }
         }
 
         private void OnUnloadSpeedChanged(object sender, EventArgs e)
         {
-            if (dadGamerPlugin.ToggleReloadUnloadSpeed.Value)
+            if (dadGamerPlugin.ToggleReloadUnloadSpeed.Value && Singleton<GlobalConfiguration>.Instantiated)
             {
-                Singleton<BackendConfigSettingsClass>.Instance.BaseUnloadTime = dadGamerPlugin.UnloadSpeed.Value;
+                Singleton<GlobalConfiguration>.Instance.BaseUnloadTime = dadGamerPlugin.UnloadSpeed.Value;
             }
         }
 
         private void OnToggleReloadUnloadSpeedChanged(object sender, EventArgs e)
         {
+            if (!Singleton<GlobalConfiguration>.Instantiated)
+            {
+                return;
+            }
+
             if (dadGamerPlugin.ToggleReloadUnloadSpeed.Value)
             {
-                Singleton<BackendConfigSettingsClass>.Instance.BaseLoadTime = dadGamerPlugin.ReloadSpeed.Value;
-                Singleton<BackendConfigSettingsClass>.Instance.BaseUnloadTime = dadGamerPlugin.UnloadSpeed.Value;
+                Singleton<GlobalConfiguration>.Instance.BaseLoadTime = dadGamerPlugin.ReloadSpeed.Value;
+                Singleton<GlobalConfiguration>.Instance.BaseUnloadTime = dadGamerPlugin.UnloadSpeed.Value;
             }
             else
             {
-                // Reset to default values
-                Singleton<BackendConfigSettingsClass>.Instance.BaseLoadTime = 0.85f;
-                Singleton<BackendConfigSettingsClass>.Instance.BaseUnloadTime = 0.3f;
-                dadGamerPlugin.ReloadSpeed.Value = 0.85f;
-                dadGamerPlugin.UnloadSpeed.Value = 0.3f;
+                // Restore original engine defaults without overwriting saved user config values
+                Singleton<GlobalConfiguration>.Instance.BaseLoadTime = defaultBaseLoadTime;
+                Singleton<GlobalConfiguration>.Instance.BaseUnloadTime = defaultBaseUnloadTime;
             }
         }
+
         public static void Enable()
         {
             if (Singleton<IBotGame>.Instantiated)
@@ -63,8 +89,15 @@ namespace dvize.DadGamerMode.Features
                 gameWorld.GetOrAddComponent<MagReloadSpeed>();
             }
         }
+
         private void OnDestroy()
         {
+            if (Singleton<GlobalConfiguration>.Instantiated)
+            {
+                Singleton<GlobalConfiguration>.Instance.BaseLoadTime = defaultBaseLoadTime;
+                Singleton<GlobalConfiguration>.Instance.BaseUnloadTime = defaultBaseUnloadTime;
+            }
+
             // Unsubscribe from configuration change events
             dadGamerPlugin.ReloadSpeed.SettingChanged -= OnReloadSpeedChanged;
             dadGamerPlugin.UnloadSpeed.SettingChanged -= OnUnloadSpeedChanged;
@@ -72,4 +105,3 @@ namespace dvize.DadGamerMode.Features
         }
     }
 }
-

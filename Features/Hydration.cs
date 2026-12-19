@@ -10,6 +10,7 @@ namespace dvize.DadGamerMode.Features
     internal class HydrationComponent : MonoBehaviour
     {
         private Player player;
+
         protected static ManualLogSource Logger
         {
             get; private set;
@@ -19,29 +20,35 @@ namespace dvize.DadGamerMode.Features
         {
             if (Logger == null)
             {
-                Logger = BepInEx.Logging.Logger.CreateLogSource(nameof(HydrationComponent));
+                Logger = BepInEx.Logging.Logger.CreateLogSource("HydrationComponent");
             }
         }
 
         private void Start()
         {
             player = Singleton<GameWorld>.Instance.MainPlayer;
-
-            //setup event so it doesn't have to check every frame
-            player.ActiveHealthController.HydrationChangedEvent += ActiveHealthController_HydrationChangedEvent;
-            
+            if (player != null && player.ActiveHealthController != null)
+            {
+                //setup event so it doesn't have to check every frame
+                player.ActiveHealthController.HydrationChangedEvent += ActiveHealthController_HydrationChangedEvent;
+            }
         }
 
         private void ActiveHealthController_HydrationChangedEvent(float obj)
         {
-            if (dadGamerPlugin.MaxHydrationToggle.Value)
+            if (dadGamerPlugin.MaxHydrationToggle.Value && player != null && player.ActiveHealthController != null)
             {
-
                 player.ActiveHealthController.ChangeHydration(player.ActiveHealthController.Hydration.Maximum);
-                
             }
         }
 
+        private void OnDestroy()
+        {
+            if (player != null && player.ActiveHealthController != null)
+            {
+                player.ActiveHealthController.HydrationChangedEvent -= ActiveHealthController_HydrationChangedEvent;
+            }
+        }
 
         public static void Enable()
         {

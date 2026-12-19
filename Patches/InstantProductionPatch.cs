@@ -2,23 +2,23 @@
 using System.Collections.Generic;
 using System.Reflection;
 using dvize.GodModeTest;
+using EFT.Hideout;
 using EFT.InventoryLogic;
 using HarmonyLib;
 using SPT.Reflection.Patching;
 
 namespace dvize.DadGamerMode.Patches
 {
-
-    // Patch for the Update method
+    // Patch for ItemsProducerBase.Update (formerly obfuscated GClass1931.Update)
     internal class InstantUpdatePatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(GClass1931), nameof(GClass1931.Update));
+            return AccessTools.Method(typeof(ItemsProducerBase), "Update");
         }
 
         [PatchPrefix]
-        private static bool Prefix(GClass1931 __instance, float deltaTime)
+        private static bool Prefix(ItemsProducerBase __instance, float deltaTime)
         {
             if (dadGamerPlugin.InstantProductionEnabled.Value)
             {
@@ -27,19 +27,21 @@ namespace dvize.DadGamerMode.Patches
                     return false;
                 }
 
-                // Filter itemsToComplete by removing bitcoin farm
-                List<KeyValuePair<string, GClass1937>> itemsToComplete = new List<KeyValuePair<string, GClass1937>>(__instance.ProducingItems);
-                itemsToComplete.RemoveAll(x => x.Key == "5d5589c1f934db045e6c5492" || x.Key == "5d5c205bd582a50d042a3c0e"); //bitcoin and fuel?
+                // Filter itemsToComplete by removing bitcoin farm and fuel
+                List<KeyValuePair<string, ProducingItemController>> itemsToComplete =
+                    new List<KeyValuePair<string, ProducingItemController>>(__instance.ProducingItems);
+                itemsToComplete.RemoveAll(x => x.Key == "5d5589c1f934db045e6c5492" || x.Key == "5d5c205bd582a50d042a3c0e");
 
                 foreach (var kvp in itemsToComplete)
                 {
-                    if (__instance.Schemes != null && __instance.Schemes.TryGetValue(kvp.Key, out ProductionBuildAbstractClass scheme))
+                    BaseHideoutScheme scheme;
+                    if (__instance.Schemes != null && __instance.Schemes.TryGetValue(kvp.Key, out scheme))
                     {
                         __instance.CompleteProduction(kvp.Value, scheme);
                     }
                 }
 
-                // Allow normal update processing for Bitcoin items
+                // Allow normal update processing for Bitcoin/excluded items
                 return true;
             }
 
@@ -47,19 +49,9 @@ namespace dvize.DadGamerMode.Patches
         }
     }
 
-    // Extension method to handle CompleteProduction
-    internal static class GClass1933Extensions
+    internal static class ItemsProducerExtensions
     {
-        private static readonly FieldInfo Class1666Field;
-        private static readonly FieldInfo ProgressField;
-
-        static GClass1933Extensions()
-        {
-            Class1666Field = AccessTools.Field(typeof(GClass1937), "class1666_0");
-            ProgressField = AccessTools.Field(typeof(GClass1937.Class1666), "double_1");
-        }
-
-        public static void CompleteProduction(this GClass1931 __instance, GClass1937 producingItem, ProductionBuildAbstractClass scheme)
+        public static void CompleteProduction(this ItemsProducerBase __instance, ProducingItemController producingItem, BaseHideoutScheme scheme)
         {
             if (__instance == null || producingItem == null || scheme == null)
             {
@@ -69,15 +61,14 @@ namespace dvize.DadGamerMode.Patches
 
             try
             {
-                var class1666Instance = Class1666Field.GetValue(producingItem);
-                if (class1666Instance == null)
+                if (producingItem._producingProcess == null)
                 {
-                    dadGamerPlugin.Logger.LogError("CompleteProduction: class1666Instance is null.");
+                    dadGamerPlugin.Logger.LogError("CompleteProduction: producingItem._producingProcess is null.");
                     return;
                 }
 
-                // Set the Progress field to 1.0 (complete)
-                ProgressField.SetValue(class1666Instance, 1.0);
+                // Set the Progress property to 1.0 (complete)
+                producingItem._producingProcess.Progress = 1.0;
 
                 Item item = __instance.CreateCompleteItem(scheme);
                 if (item == null)
@@ -86,18 +77,8 @@ namespace dvize.DadGamerMode.Patches
                     return;
                 }
 
-                // Log the current state of the ProducingItems dictionary
-                dadGamerPlugin.Logger.LogInfo("CompleteProduction: Current ProducingItems:");
-                foreach (var kvp in __instance.ProducingItems)
-                {
-                    dadGamerPlugin.Logger.LogInfo($"Key: {kvp.Key}, Value SchemeId: {kvp.Value.SchemeId}");
-                }
-
-                // Check if the SchemeId exists in the dictionary before calling BeforeProductionComplete
                 if (__instance.ProducingItems != null && __instance.ProducingItems.ContainsKey(producingItem.SchemeId))
                 {
-                    dadGamerPlugin.Logger.LogInfo($"CompleteProduction: Found SchemeId {producingItem.SchemeId} in ProducingItems.");
-
                     __instance.BeforeProductionComplete(producingItem.SchemeId);
                     __instance.CompleteItemsStorage.AddItem(scheme._id, item);
                     __instance.ProducingItems.Remove(producingItem.SchemeId);
@@ -105,12 +86,12 @@ namespace dvize.DadGamerMode.Patches
                 }
                 else
                 {
-                    dadGamerPlugin.Logger.LogError($"SchemeId {producingItem.SchemeId} not found in ProducingItems.");
+                    dadGamerPlugin.Logger.LogError(string.Format("SchemeId {0} not found in ProducingItems.", producingItem.SchemeId));
                 }
             }
             catch (Exception ex)
             {
-                dadGamerPlugin.Logger.LogError($"Unexpected error during CompleteProduction: {ex.Message}");
+                dadGamerPlugin.Logger.LogError(string.Format("Unexpected error during CompleteProduction: {0}", ex.Message));
             }
         }
     }

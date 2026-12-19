@@ -9,6 +9,7 @@ namespace dvize.DadGamerMode.Features
     internal class MaxStaminaComponent : MonoBehaviour
     {
         private Player player;
+
         protected static ManualLogSource Logger
         {
             get; private set;
@@ -18,7 +19,7 @@ namespace dvize.DadGamerMode.Features
         {
             if (Logger == null)
             {
-                Logger = BepInEx.Logging.Logger.CreateLogSource(nameof(MaxStaminaComponent));
+                Logger = BepInEx.Logging.Logger.CreateLogSource("MaxStaminaComponent");
             }
         }
 
@@ -26,8 +27,14 @@ namespace dvize.DadGamerMode.Features
         {
             player = Singleton<GameWorld>.Instance.MainPlayer;
         }
+
         private void Update()
         {
+            if (player == null || player.Physical == null)
+            {
+                return;
+            }
+
             if (dadGamerPlugin.MaxStaminaToggle.Value)
             {
                 player.Physical.Stamina.Current = player.Physical.Stamina.TotalCapacity.Value;

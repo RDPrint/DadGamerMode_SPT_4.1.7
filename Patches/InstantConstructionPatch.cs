@@ -7,24 +7,21 @@ using SPT.Reflection.Patching;
 
 namespace dvize.DadGamerMode.Patches
 {
-    //hideout upgrades
-
-    // Patch for the method_0 (construction and upgrade timing)
+    // Hideout upgrades: patch AreaData.InitConstructing (formerly obfuscated method_0)
     internal class InstantConstructionPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(AreaData), "method_0", new[] { typeof(int) });
+            return AccessTools.Method(typeof(AreaData), "InitConstructing", new[] { typeof(int), typeof(bool) });
         }
 
         [PatchPrefix]
-        private static bool Prefix(ref Task __result, AreaData __instance, int timestamp)
+        private static bool Prefix(ref Task __result, AreaData __instance, int timestamp, bool alreadyUnderConstructing)
         {
             if (dadGamerPlugin.InstantConstructionEnabled.Value)
             {
                 if (__instance == null)
                 {
-                    // handle the null instance case
                     __result = Task.CompletedTask;
                     return false;
                 }
@@ -39,9 +36,8 @@ namespace dvize.DadGamerMode.Patches
         {
             await Task.Yield();
 
-            if (__instance?.CurrentStage == null)
+            if (__instance == null || __instance.CurrentStage == null)
             {
-                // handle the null CurrentStage case
                 return;
             }
 

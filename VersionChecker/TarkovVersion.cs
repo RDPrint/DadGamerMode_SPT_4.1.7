@@ -23,16 +23,22 @@ namespace VersionChecker
         {
             get
             {
-                return Assembly.GetExecutingAssembly()
-                    .GetCustomAttributes(typeof(TarkovVersion), false)
-                    ?.Cast<TarkovVersion>()?.FirstOrDefault()?.version ?? 0;
+                object[] attrs = Assembly.GetExecutingAssembly()
+                    .GetCustomAttributes(typeof(TarkovVersion), false);
+                if (attrs == null)
+                {
+                    return 0;
+                }
+
+                TarkovVersion ver = attrs.Cast<TarkovVersion>().FirstOrDefault();
+                return ver != null ? ver.version : 0;
             }
         }
 
         // Make sure the version of EFT being run is the correct version, throw an exception and output log message if it isn't
         /// <summary>
         /// Check the currently running program's version against the plugin assembly TarkovVersion attribute, and
-        /// return false if they do not match. 
+        /// return false if they do not match.
         /// Optionally add a fake setting to the F12 menu if Config is passed in
         /// </summary>
         /// <param name="Logger">The ManualLogSource to output an error to</param>
@@ -45,7 +51,12 @@ namespace VersionChecker
             int buildVersion = BuildVersion;
             if (currentVersion != buildVersion)
             {
-                string errorMessage = $"ERROR: This version of {Info.Metadata.Name} v{Info.Metadata.Version} was built for Tarkov {buildVersion}, but you are running {currentVersion}. Please download the correct plugin version.";
+                string errorMessage = string.Format(
+                    "ERROR: This version of {0} v{1} was built for Tarkov {2}, but you are running {3}. Please download the correct plugin version.",
+                    Info.Metadata.Name,
+                    Info.Metadata.Version,
+                    buildVersion,
+                    currentVersion);
                 Logger.LogError(errorMessage);
 
                 if (Config != null)
