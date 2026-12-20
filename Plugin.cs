@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Reflection;
 using SPT.Reflection.Patching;
 using BepInEx;
@@ -7,11 +7,12 @@ using BepInEx.Logging;
 using dvize.DadGamerMode.Features;
 using EFT;
 using HarmonyLib;
+using UnityEngine;
 using VersionChecker;
 
 namespace dvize.GodModeTest
 {
-    [BepInPlugin("com.rdprint.DadGamerMode", "RDPrint-DadGamerMode", "4.1.7")]
+    [BepInPlugin("com.rdprint.DadGamerMode", "RDPrint-DadGamerMode", "4.1.8")]
     [BepInDependency("com.SPT.core", "4.1.0")]
     public class dadGamerPlugin : BaseUnityPlugin
     {
@@ -112,6 +113,26 @@ namespace dvize.GodModeTest
             get; set;
         }
 
+        public static ConfigEntry<bool> PauseEnabled
+        {
+            get; set;
+        }
+
+        public static ConfigEntry<KeyboardShortcut> PauseHotkey
+        {
+            get; set;
+        }
+
+        public static ConfigEntry<bool> PauseAudio
+        {
+            get; set;
+        }
+
+        public static ConfigEntry<bool> ShowPauseOverlay
+        {
+            get; set;
+        }
+
         internal static new ManualLogSource Logger
         {
             get; set;
@@ -195,6 +216,18 @@ namespace dvize.GodModeTest
             totalWeightReductionPercentage = Config.Bind("3. QOL", "Item Total Weight % (100 is normal)", 100, new ConfigDescription("Percentage to reduce the items total weight. Must set before raid",
                 new AcceptableValueRange<int>(0, 100), new ConfigurationManagerAttributes { IsAdvanced = false, Order = 1 }));
 
+            PauseEnabled = Config.Bind("4. Pause", "Enable Pause", false, new ConfigDescription("Enable the full game pause hotkey during raids",
+                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 4 }));
+
+            PauseHotkey = Config.Bind("4. Pause", "Pause Hotkey", new KeyboardShortcut(KeyCode.End), new ConfigDescription("Hotkey to pause and unpause the entire game and raid timer",
+                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 3 }));
+
+            PauseAudio = Config.Bind("4. Pause", "Mute Audio When Paused", true, new ConfigDescription("Mute all game audio while paused",
+                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 2 }));
+
+            ShowPauseOverlay = Config.Bind("4. Pause", "Show Pause Banner", true, new ConfigDescription("Show a PAUSED overlay banner while paused",
+                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 1 }));
+
             // Physical related patches to Player
             new NewGamePatch().Enable();
             new DadGamerMode.Patches.ApplyDamage().Enable();
@@ -206,6 +239,15 @@ namespace dvize.GodModeTest
 
             // Instant hideout upgrade patches
             new DadGamerMode.Patches.InstantConstructionPatch().Enable();
+
+            // Full raid pause patches
+            new DadGamerMode.Patches.PauseWorldTickPatch().Enable();
+            new DadGamerMode.Patches.PauseOtherWorldTickPatch().Enable();
+            new DadGamerMode.Patches.PauseLateUpdateWorldPatch().Enable();
+            new DadGamerMode.Patches.PauseHealthUpdatePatch().Enable();
+            new DadGamerMode.Patches.PauseEndByTimerPatch().Enable();
+            new DadGamerMode.Patches.PauseGameTimerPastTimePatch().Enable();
+            new DadGamerMode.Patches.PauseTimerPanelPatch().Enable();
         }
 
         internal class NewGamePatch : ModulePatch
@@ -224,6 +266,7 @@ namespace dvize.GodModeTest
                 EnergyComponent.Enable();
                 NoFallingDamageComponent.Enable();
                 MagReloadSpeed.Enable();
+                PauseComponent.Enable();
             }
         }
     }

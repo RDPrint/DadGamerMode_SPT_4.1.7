@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using System.Runtime.InteropServices;
 using VersionChecker;
 
@@ -10,7 +10,7 @@ using VersionChecker;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("dvize.DadGamerMode")]
-[assembly: AssemblyCopyright("Copyright © 2024-2026 dvize")]
+[assembly: AssemblyCopyright("Copyright Â© 2024-2026 dvize")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -29,6 +29,6 @@ using VersionChecker;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("4.1.7.0")]
-[assembly: AssemblyFileVersion("4.1.7.1")]
+[assembly: AssemblyVersion("4.1.8.0")]
+[assembly: AssemblyFileVersion("4.1.8.0")]
 [assembly: TarkovVersion(40743)]

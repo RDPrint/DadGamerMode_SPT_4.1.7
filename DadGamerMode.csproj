@@ -72,6 +72,10 @@
       <HintPath>references\ItemTemplate.Types.dll</HintPath>
       <Private>False</Private>
     </Reference>
+        <Reference Include="Sirenix.Serialization">
+      <HintPath>references\Sirenix.Serialization.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="spt-common">
       <HintPath>references\spt-common.dll</HintPath>
       <Private>False</Private>
@@ -124,6 +128,10 @@
       <HintPath>references\UnityEngine.dll</HintPath>
       <Private>False</Private>
     </Reference>
+        <Reference Include="UnityEngine.AudioModule">
+      <HintPath>references\UnityEngine.AudioModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>references\UnityEngine.CoreModule.dll</HintPath>
       <Private>False</Private>
@@ -144,12 +152,14 @@
     <Compile Include="Features\Energy.cs" />
     <Compile Include="Features\MagReloadSpeed.cs" />
     <Compile Include="Features\MaxStamina.cs" />
+    <Compile Include="Features\PauseComponent.cs" />
     <Compile Include="Features\FallingDamage.cs" />
     <Compile Include="Patches\ApplyDamage.cs" />
     <Compile Include="Patches\DestroyBodyPart.cs" />
     <Compile Include="Patches\InstantConstructionPatch.cs" />
     <Compile Include="Patches\InstantProductionPatch.cs" />
     <Compile Include="Patches\OnWeightUpdatedPatch.cs" />
+    <Compile Include="Patches\PausePatches.cs" />
     <Compile Include="Plugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VersionChecker\TarkovVersion.cs" />

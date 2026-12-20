@@ -10,7 +10,7 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
+Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.8** to configure:
 
 - **1. Health**
   - **Godmode**: Invincible to all damage except fall damage.
@@ -27,19 +27,31 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
   - **Enable Reload/Unload Mag Speed**: Adjust magazine load/unload time multipliers.
   - **Enemy Damage Multiplier**: Scale damage dealt to enemies.
   - **Item Total Weight %**: Scale total carried equipment weight.
+- **4. Pause**
+  - **Enable Pause**: Enables full in-raid pausing.
+  - **Pause Hotkey** (default: **`End`**): Selectable hotkey to freeze/unfreeze the entire game during a raid (disabled in Hideout). Freezes simulation, AI, physics, health/effect ticks, player input, and game audio, and pauses the raid countdown timer and time-of-day until resumed.
+  - **Mute Audio When Paused**: Mutes all game audio while paused.
+  - **Show Pause Banner**: Displays a centered `PAUSED` banner with elapsed pause time and the resume hotkey.
 
 ---
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.7.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.8.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory (e.g., `D:\SPT\`) so that `dvize.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\dvize.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.7**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.8**.
 
 ---
 
 ## Changelog
+
+### v4.1.8 (for SPT 4.1.7)
+- **New Feature — Full Raid Pause (`4. Pause`)**:
+  - Added **Enable Pause** toggle and selectable **Pause Hotkey** (defaulting to **`End`**) in the F12 menu.
+  - Freezes the entire game (`Time.timeScale = 0`, `GameWorld` ticks, `ActiveHealthController.ManualUpdate`, and player controls) during active raids without allowing Hideout pausing.
+  - Freezes and shifts `GameTimer`, `EndByTimerScenario`, UI `TimerPanel` countdowns, and `GameDateTime` on unpause so the raid timer and time-of-day resume from the exact second you paused.
+  - Added **Mute Audio When Paused** (`AudioListener.pause`) and **Show Pause Banner** (`PAUSED` overlay with pause duration and resume prompt).
 
 ### v4.1.7.1
 - Changed BepInEx Mod GUID to `com.rdprint.DadGamerMode` (menu display is **RDPrint-DadGamerMode 4.1.7** per sp-mod.com naming guidelines).

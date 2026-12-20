@@ -30,6 +30,11 @@ namespace dvize.DadGamerMode.Features
 
         private void Update()
         {
+            if (PauseComponent.IsPaused)
+            {
+                return;
+            }
+
             if (player == null || player.Physical == null)
             {
                 return;
