@@ -10,7 +10,7 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.8** to configure:
+Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 
 - **1. Health**
   - **Godmode**: Invincible to all damage except fall damage.
@@ -37,16 +37,16 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.8** to configure:
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.8.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.7.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory (e.g., `D:\SPT\`) so that `dvize.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\dvize.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.8**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.7**.
 
 ---
 
 ## Changelog
 
-### v4.1.8 (for SPT 4.1.7)
+### v4.1.7 (Pause Feature Update)
 - **New Feature — Full Raid Pause (`4. Pause`)**:
   - Added **Enable Pause** toggle and selectable **Pause Hotkey** (defaulting to **`End`**) in the F12 menu.
   - Freezes the entire game (`Time.timeScale = 0`, `GameWorld` ticks, `ActiveHealthController.ManualUpdate`, and player controls) during active raids without allowing Hideout pausing.
