@@ -1,4 +1,5 @@
-﻿using BepInEx.Logging;
+﻿using System;
+using BepInEx.Logging;
 using Comfort.Common;
 using dvize.GodModeTest;
 using EFT;
@@ -26,7 +27,17 @@ namespace dvize.DadGamerMode.Features
         private void Start()
         {
             player = Singleton<GameWorld>.Instance.MainPlayer;
+            dadGamerPlugin.NoFallingDamage.SettingChanged += OnNoFallingDamageChanged;
             Logger.LogDebug("DadGamerMode: Setting No Falling Damage");
+        }
+
+        private void OnNoFallingDamageChanged(object sender, EventArgs e)
+        {
+            if (!dadGamerPlugin.NoFallingDamage.Value && player != null && player.MovementContext != null)
+            {
+                // Restore EFT's dynamic weight-based FallSafeHeight instead of hardcoding 1.8m
+                player.MovementContext.WeightRelatedValuesUpdated();
+            }
         }
 
         private void Update()
@@ -41,7 +52,15 @@ namespace dvize.DadGamerMode.Features
                 return;
             }
 
-            player.ActiveHealthController.FallSafeHeight = dadGamerPlugin.NoFallingDamage.Value ? 999999f : 1.8f;
+            if (dadGamerPlugin.NoFallingDamage.Value)
+            {
+                player.ActiveHealthController.FallSafeHeight = 999999f;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            dadGamerPlugin.NoFallingDamage.SettingChanged -= OnNoFallingDamageChanged;
         }
 
         internal static void Enable()

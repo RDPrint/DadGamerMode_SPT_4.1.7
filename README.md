@@ -47,7 +47,7 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 ## Changelog
 
 ### v4.1.7 (Pause Feature Update)
-- **New Feature — Full Raid Pause (`4. Pause`)**:
+- **Fix — Fall Damage & Weight Scaling**: Fixed an issue where leaving **No Falling Damage** disabled forced your safe fall height down as if you were heavily overweight, instead of scaling normally with your actual or reduced weight.- **New Feature — Full Raid Pause (`4. Pause`)**:
   - Added **Enable Pause** toggle and selectable **Pause Hotkey** (defaulting to **`End`**) in the F12 menu.
   - Freezes the entire game (`Time.timeScale = 0`, `GameWorld` ticks, `ActiveHealthController.ManualUpdate`, and player controls) during active raids without allowing Hideout pausing.
   - Freezes and shifts `GameTimer`, `EndByTimerScenario`, UI `TimerPanel` countdowns, and `GameDateTime` on unpause so the raid timer and time-of-day resume from the exact second you paused.
