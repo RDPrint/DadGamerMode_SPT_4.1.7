@@ -52,12 +52,7 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
   - Freezes the entire game (`Time.timeScale = 0`, `GameWorld` ticks, `ActiveHealthController.ManualUpdate`, and player controls) during active raids without allowing Hideout pausing.
   - Freezes and shifts `GameTimer`, `EndByTimerScenario`, UI `TimerPanel` countdowns, and `GameDateTime` on unpause so the raid timer and time-of-day resume from the exact second you paused.
   - Added **Mute Audio When Paused** (`AudioListener.pause`) and **Show Pause Banner** (`PAUSED` overlay with pause duration and resume prompt).
-
-### v4.1.7.1
 - Changed BepInEx Mod GUID to `com.rdprint.DadGamerMode` (menu display is **RDPrint-DadGamerMode 4.1.7** per sp-mod.com naming guidelines).
-
-### v4.1.7.0
-- Updated `TarkovVersion` check to EFT build `40743` and updated references to SPT `4.1.7` (`Assembly-CSharp.dll`, `spt-*.dll`, `BepInEx` `5.4.23.5`).
 - Updated patches and features (`ApplyDamage`, `DestroyBodyPart`, `CODMode`, `MagReloadSpeed`, `InstantConstructionPatch`, `InstantProductionPatch`, `OnWeightUpdatedPatch`) for SPT 4.1.7 APIs.
 - Fixed headshot percentage stacking, `Keep1Health` `AtMinimum` gating, framerate-independent COD regeneration, and `MagReloadSpeed` config value restoration.
 
