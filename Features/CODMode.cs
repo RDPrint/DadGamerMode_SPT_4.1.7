@@ -1,12 +1,12 @@
 ﻿using BepInEx.Logging;
 using Comfort.Common;
-using dvize.GodModeTest;
+using RDPrint.DadGamerMode;
 using EFT;
 using EFT.Ballistics;
 using EFT.HealthSystem;
 using UnityEngine;
 
-namespace dvize.DadGamerMode.Features
+namespace RDPrint.DadGamerMode.Features
 {
     internal class CODModeComponent : MonoBehaviour
     {

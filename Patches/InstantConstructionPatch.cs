@@ -1,11 +1,11 @@
 ﻿using System.Reflection;
 using System.Threading.Tasks;
-using dvize.GodModeTest;
+using RDPrint.DadGamerMode;
 using EFT.Hideout;
 using HarmonyLib;
 using SPT.Reflection.Patching;
 
-namespace dvize.DadGamerMode.Patches
+namespace RDPrint.DadGamerMode.Patches
 {
     // Hideout upgrades: patch AreaData.InitConstructing (formerly obfuscated method_0)
     internal class InstantConstructionPatch : ModulePatch

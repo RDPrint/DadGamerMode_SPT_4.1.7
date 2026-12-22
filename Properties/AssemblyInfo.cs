@@ -5,12 +5,12 @@ using VersionChecker;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("dvize.DadGamerMode")]
+[assembly: AssemblyTitle("RDPrint.DadGamerMode")]
 [assembly: AssemblyDescription("GodMode and QoL difficulty options for SPT 4.1.7")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("dvize.DadGamerMode")]
-[assembly: AssemblyCopyright("Copyright Â© 2024-2026 dvize")]
+[assembly: AssemblyCompany("RDPrint")]
+[assembly: AssemblyProduct("RDPrint.DadGamerMode")]
+[assembly: AssemblyCopyright("")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

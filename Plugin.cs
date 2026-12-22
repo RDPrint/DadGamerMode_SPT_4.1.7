@@ -4,13 +4,13 @@ using SPT.Reflection.Patching;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
-using dvize.DadGamerMode.Features;
+using RDPrint.DadGamerMode.Features;
 using EFT;
 using HarmonyLib;
 using UnityEngine;
 using VersionChecker;
 
-namespace dvize.GodModeTest
+namespace RDPrint.DadGamerMode
 {
     [BepInPlugin("com.rdprint.DadGamerMode", "RDPrint-DadGamerMode", "4.1.7")]
     [BepInDependency("com.SPT.core", "4.1.0")]
@@ -230,24 +230,24 @@ namespace dvize.GodModeTest
 
             // Physical related patches to Player
             new NewGamePatch().Enable();
-            new DadGamerMode.Patches.ApplyDamage().Enable();
-            new DadGamerMode.Patches.DestroyBodyPartPatch().Enable();
-            new DadGamerMode.Patches.OnWeightUpdatedPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.ApplyDamage().Enable();
+            new RDPrint.DadGamerMode.Patches.DestroyBodyPartPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.OnWeightUpdatedPatch().Enable();
 
             // Instant production patches
-            new DadGamerMode.Patches.InstantUpdatePatch().Enable();
+            new RDPrint.DadGamerMode.Patches.InstantUpdatePatch().Enable();
 
             // Instant hideout upgrade patches
-            new DadGamerMode.Patches.InstantConstructionPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.InstantConstructionPatch().Enable();
 
             // Full raid pause patches
-            new DadGamerMode.Patches.PauseWorldTickPatch().Enable();
-            new DadGamerMode.Patches.PauseOtherWorldTickPatch().Enable();
-            new DadGamerMode.Patches.PauseLateUpdateWorldPatch().Enable();
-            new DadGamerMode.Patches.PauseHealthUpdatePatch().Enable();
-            new DadGamerMode.Patches.PauseEndByTimerPatch().Enable();
-            new DadGamerMode.Patches.PauseGameTimerPastTimePatch().Enable();
-            new DadGamerMode.Patches.PauseTimerPanelPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.PauseWorldTickPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.PauseOtherWorldTickPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.PauseLateUpdateWorldPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.PauseHealthUpdatePatch().Enable();
+            new RDPrint.DadGamerMode.Patches.PauseEndByTimerPatch().Enable();
+            new RDPrint.DadGamerMode.Patches.PauseGameTimerPastTimePatch().Enable();
+            new RDPrint.DadGamerMode.Patches.PauseTimerPanelPatch().Enable();
         }
 
         internal class NewGamePatch : ModulePatch

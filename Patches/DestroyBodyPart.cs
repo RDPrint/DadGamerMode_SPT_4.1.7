@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Reflection;
 using SPT.Reflection.Patching;
-using dvize.GodModeTest;
+using RDPrint.DadGamerMode;
 using EFT;
 using EFT.HealthSystem;
 using HarmonyLib;
 
-namespace dvize.DadGamerMode.Patches
+namespace RDPrint.DadGamerMode.Patches
 {
     internal class DestroyBodyPartPatch : ModulePatch
     {

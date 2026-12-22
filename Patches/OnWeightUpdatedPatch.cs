@@ -1,10 +1,10 @@
 ﻿using System.Reflection;
 using SPT.Reflection.Patching;
-using dvize.GodModeTest;
+using RDPrint.DadGamerMode;
 using EFT.InventoryLogic;
 using HarmonyLib;
 
-namespace dvize.DadGamerMode.Patches
+namespace RDPrint.DadGamerMode.Patches
 {
     // EFT 40743 (SPT 4.1.7): EquipmentClass is EFT.InventoryLogic.InventoryEquipment and the
     // weight calculation helper is InventoryEquipment.GetTotalWeight(IEnumerable<Slot>).

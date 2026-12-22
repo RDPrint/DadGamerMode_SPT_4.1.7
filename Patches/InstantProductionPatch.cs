@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
-using dvize.GodModeTest;
+using RDPrint.DadGamerMode;
 using EFT.Hideout;
 using EFT.InventoryLogic;
 using HarmonyLib;
 using SPT.Reflection.Patching;
 
-namespace dvize.DadGamerMode.Patches
+namespace RDPrint.DadGamerMode.Patches
 {
     // Patch for ItemsProducerBase.Update (formerly obfuscated GClass1931.Update)
     internal class InstantUpdatePatch : ModulePatch
