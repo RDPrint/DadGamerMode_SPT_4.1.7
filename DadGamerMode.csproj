@@ -160,6 +160,7 @@
     <Compile Include="Patches\InstantProductionPatch.cs" />
     <Compile Include="Patches\OnWeightUpdatedPatch.cs" />
     <Compile Include="Patches\PausePatches.cs" />
+    <Compile Include="Patches\StormtrooperAimPatch.cs" />
     <Compile Include="Plugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VersionChecker\TarkovVersion.cs" />
