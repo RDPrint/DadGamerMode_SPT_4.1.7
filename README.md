@@ -20,6 +20,8 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 - **2. COD**
   - **CODMode**: Automatically regenerates body part HP over time after avoiding damage for **CODMode Heal Wait** seconds.
   - **CODMode Bleeding Damage**: Toggle whether bleeding and fractures still apply while COD Mode is active.
+  - **CODMode Auto Heal Bleeds**: Automatically cures light and heavy bleeding when COD Mode heals.
+  - **CODMode Auto Heal Broken Limbs**: Automatically cures fractures and restores broken/blacked limbs when COD Mode heals.
 - **3. QOL**
   - **No Falling Damage**: Removes fall damage.
   - **Infinite Stamina / Energy / Hydration**: Prevents stamina, hands stamina, oxygen, energy, and hydration drain.
@@ -48,6 +50,7 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 ## Changelog
 
 ### v4.1.7
+- **COD Mode Bleed & Limb Fix + Toggles (`2. COD`)**: Fixed COD Mode curing of light bleeds, heavy bleeds, fractures, and broken/blacked limbs, and added separate **CODMode Auto Heal Bleeds** and **CODMode Auto Heal Broken Limbs** checkboxes.
 - **New Feature — Enemy Stormtrooper Aim (`3. QOL`)**: Added an **Enemy Stormtrooper Aim** toggle and **Enemy Aim Accuracy** dropdown (`25%`, `50%`, `75%`, `100%`) that scales AI aim scatter (including raid bosses) live mid-raid.
 - **Keep 1 Health Fix**: Fixed **Keep 1 Health** (both `"All"` and `"Head And Thorax"` modes) so protected body parts clamp cleanly at **1 HP** and cannot be dropped below 1 HP or killed via spillover damage or lethal checks.
 - **Fix — Fall Damage & Weight Scaling**: Fixed an issue where leaving **No Falling Damage** disabled forced your safe fall height down as if you were heavily overweight, instead of scaling normally with your actual or reduced weight.

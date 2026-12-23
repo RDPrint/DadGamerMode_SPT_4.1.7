@@ -11,14 +11,16 @@ namespace RDPrint.DadGamerMode.Features
     internal class CODModeComponent : MonoBehaviour
     {
         private const float HealInterval = 1f;
+        private const float CleanupInterval = 0.25f;
 
-        private static Player player;
-        private static ActiveHealthController healthController;
-        private static float timeSinceLastHit = 0f;
-        private static float timeSinceLastHeal = 0f;
-        private static bool isRegenerating = false;
-        private static float newHealRate;
-        private static HealthValue currentHealth;
+        private Player player;
+        private ActiveHealthController healthController;
+        private float timeSinceLastHit;
+        private float timeSinceLastHeal;
+        private float _cleanupTimer;
+        private bool isRegenerating;
+        private bool _subscribed;
+        private bool _needsEffectCleanup;
 
         private static readonly EBodyPart[] bodyPartsDict =
         {
@@ -57,43 +59,149 @@ namespace RDPrint.DadGamerMode.Features
 
         private void Start()
         {
-            player = Singleton<GameWorld>.Instance.MainPlayer;
-            healthController = player.ActiveHealthController;
             isRegenerating = false;
             timeSinceLastHit = 0f;
             timeSinceLastHeal = 0f;
-            newHealRate = 0f;
-            currentHealth = null;
+            _cleanupTimer = CleanupInterval;
+            _needsEffectCleanup = true;
+            TryInitialize();
+        }
 
-            player.OnPlayerDeadOrUnspawn += Player_OnPlayerDeadOrUnspawn;
-            player.BeingHitAction += Player_BeingHitAction;
-            healthController.EffectAddedEvent += HealthController_EffectAddedEvent;
+        private bool TryInitialize()
+        {
+            if (_subscribed && player != null && healthController != null)
+            {
+                return true;
+            }
+
+            if (player == null && Singleton<GameWorld>.Instantiated && Singleton<GameWorld>.Instance != null)
+            {
+                player = Singleton<GameWorld>.Instance.MainPlayer;
+            }
+
+            if (healthController == null && player != null)
+            {
+                healthController = player.ActiveHealthController;
+            }
+
+            if (!_subscribed && player != null && healthController != null)
+            {
+                player.OnPlayerDeadOrUnspawn += Player_OnPlayerDeadOrUnspawn;
+                player.BeingHitAction += Player_BeingHitAction;
+                healthController.EffectAddedEvent += HealthController_EffectAddedEvent;
+                _subscribed = true;
+            }
+
+            return player != null && healthController != null;
+        }
+
+        private static bool IsRemovableCODEffect(ActiveHealthController.Effect effectObj)
+        {
+            if (effectObj == null)
+            {
+                return false;
+            }
+
+            if (dadGamerPlugin.CODAutoHealBleeds.Value && effectObj is ActiveHealthController.Bleeding)
+            {
+                return true;
+            }
+
+            if (dadGamerPlugin.CODAutoHealBrokenLimbs.Value && effectObj is ActiveHealthController.Fracture)
+            {
+                return true;
+            }
+
+            if (!dadGamerPlugin.CODBleedingDamageToggle.Value || dadGamerPlugin.CODAutoHealBrokenLimbs.Value)
+            {
+                if (effectObj is ActiveHealthController.Pain
+                    || effectObj is ActiveHealthController.Tremor)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void RemoveEffectCleanly(ActiveHealthController.Effect effectObj)
+        {
+            if (effectObj == null || healthController == null)
+            {
+                return;
+            }
+
+            if (effectObj.Existing)
+            {
+                effectObj.ForceRemove();
+            }
+            else
+            {
+                healthController.RemoveEffectFromList(effectObj);
+            }
+        }
+
+        private void ClearDebuffsAndRestoreLimbs()
+        {
+            if (healthController == null)
+            {
+                return;
+            }
+
+            bool healBleeds = dadGamerPlugin.CODAutoHealBleeds.Value;
+            bool healBrokenLimbs = dadGamerPlugin.CODAutoHealBrokenLimbs.Value;
+            bool clearPainTremor = !dadGamerPlugin.CODBleedingDamageToggle.Value;
+
+            if (healBleeds || healBrokenLimbs || clearPainTremor)
+            {
+                var effects = healthController.Effects;
+                if (effects != null)
+                {
+                    for (int i = effects.Count - 1; i >= 0; i--)
+                    {
+                        ActiveHealthController.Effect effectObj = effects[i];
+                        if (IsRemovableCODEffect(effectObj))
+                        {
+                            RemoveEffectCleanly(effectObj);
+                        }
+                    }
+                }
+            }
+
+            if (healBrokenLimbs && healthController.BodyState != null)
+            {
+                foreach (var limb in bodyPartsDict)
+                {
+                    if (limb == EBodyPart.Head || limb == EBodyPart.Chest)
+                    {
+                        continue;
+                    }
+
+                    BaseHealthController<ActiveHealthController.Effect>.BodyPartState bodyPartState;
+                    if (healthController.BodyState.TryGetValue(limb, out bodyPartState)
+                        && bodyPartState != null
+                        && bodyPartState.IsDestroyed)
+                    {
+                        healthController.RestoreBodyPart(limb, 1f);
+                    }
+                }
+            }
         }
 
         private void HealthController_EffectAddedEvent(IHealthEffect effect)
         {
-#if DEBUG
-            Logger.LogWarning("Effect added is of type: " + effect.Type);
-            Logger.LogWarning("The Effect state is: " + effect.State);
-            Logger.LogWarning("The BodyPart is: " + effect.BodyPart);
-            Logger.LogWarning("The Effect Strength is: " + effect.Strength);
-#endif
+            if (effect == null || healthController == null)
+            {
+                return;
+            }
 
             if (dadGamerPlugin.CODModeToggle.Value && !dadGamerPlugin.CODBleedingDamageToggle.Value)
             {
-                if (effect is ActiveHealthController.Bleeding
-                    || effect is ActiveHealthController.Fracture
-                    || effect is ActiveHealthController.Pain
-                    || effect is ActiveHealthController.Tremor)
+                ActiveHealthController.Effect effectObj = effect as ActiveHealthController.Effect;
+                if (IsRemovableCODEffect(effectObj))
                 {
-                    ActiveHealthController.Effect effectObj = effect as ActiveHealthController.Effect;
-                    if (effectObj != null)
-                    {
-                        healthController.RemoveEffectFromList(effectObj);
-#if DEBUG
-                        Logger.LogDebug("Effect is a Fracture, Bleeding, Pain, or Tremor and has been removed");
-#endif
-                    }
+                    RemoveEffectCleanly(effectObj);
+                    _needsEffectCleanup = true;
                 }
             }
         }
@@ -105,13 +213,24 @@ namespace RDPrint.DadGamerMode.Features
                 return;
             }
 
-            if (player == null || healthController == null)
+            if (!TryInitialize())
             {
                 return;
             }
 
             if (dadGamerPlugin.CODModeToggle.Value)
             {
+                if (!dadGamerPlugin.CODBleedingDamageToggle.Value)
+                {
+                    _cleanupTimer += Time.unscaledDeltaTime;
+                    if (_needsEffectCleanup || _cleanupTimer >= CleanupInterval)
+                    {
+                        _needsEffectCleanup = false;
+                        _cleanupTimer = 0f;
+                        ClearDebuffsAndRestoreLimbs();
+                    }
+                }
+
                 timeSinceLastHit += Time.unscaledDeltaTime;
 
                 if (timeSinceLastHit >= dadGamerPlugin.CODModeHealWait.Value)
@@ -135,17 +254,19 @@ namespace RDPrint.DadGamerMode.Features
         {
             if (isRegenerating && dadGamerPlugin.CODModeToggle.Value && healthController != null && healthController.BodyState != null)
             {
-                newHealRate = dadGamerPlugin.CODModeHealRate.Value;
+                ClearDebuffsAndRestoreLimbs();
+
+                float healRate = dadGamerPlugin.CODModeHealRate.Value;
 
                 foreach (var limb in bodyPartsDict)
                 {
                     BaseHealthController<ActiveHealthController.Effect>.BodyPartState bodyPartState;
-                    if (healthController.BodyState.TryGetValue(limb, out bodyPartState))
+                    if (healthController.BodyState.TryGetValue(limb, out bodyPartState) && bodyPartState != null)
                     {
-                        currentHealth = bodyPartState.Health;
+                        HealthValue currentHealth = bodyPartState.Health;
                         if (currentHealth != null && !currentHealth.AtMaximum && !bodyPartState.IsDestroyed)
                         {
-                            currentHealth.Current = Mathf.Min(currentHealth.Current + newHealRate, currentHealth.Maximum);
+                            currentHealth.Current = Mathf.Min(currentHealth.Current + healRate, currentHealth.Maximum);
                         }
                     }
                 }
@@ -154,16 +275,29 @@ namespace RDPrint.DadGamerMode.Features
 
         private void Disable()
         {
-            if (player != null)
+            if (_subscribed)
             {
-                player.OnPlayerDeadOrUnspawn -= Player_OnPlayerDeadOrUnspawn;
-                player.BeingHitAction -= Player_BeingHitAction;
+                if (player != null)
+                {
+                    player.OnPlayerDeadOrUnspawn -= Player_OnPlayerDeadOrUnspawn;
+                    player.BeingHitAction -= Player_BeingHitAction;
+                }
+
+                if (healthController != null)
+                {
+                    healthController.EffectAddedEvent -= HealthController_EffectAddedEvent;
+                }
+
+                _subscribed = false;
             }
 
-            if (healthController != null)
-            {
-                healthController.EffectAddedEvent -= HealthController_EffectAddedEvent;
-            }
+            player = null;
+            healthController = null;
+        }
+
+        private void OnDestroy()
+        {
+            Disable();
         }
 
         private void Player_BeingHitAction(DamageInfo arg1, EBodyPart arg2, float arg3)
