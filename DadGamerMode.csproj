@@ -158,6 +158,7 @@
     <Compile Include="Patches\DestroyBodyPart.cs" />
     <Compile Include="Patches\InstantConstructionPatch.cs" />
     <Compile Include="Patches\InstantProductionPatch.cs" />
+    <Compile Include="Patches\LootSearchPatch.cs" />
     <Compile Include="Patches\OnWeightUpdatedPatch.cs" />
     <Compile Include="Patches\PausePatches.cs" />
     <Compile Include="Patches\StormtrooperAimPatch.cs" />

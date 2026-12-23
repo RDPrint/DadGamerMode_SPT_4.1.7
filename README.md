@@ -2,6 +2,8 @@
 
 This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single Player Tarkov (SPT) 4.1.7** (Escape from Tarkov `0.16.9.5` / build `40743`).
 
+> **Maintenance Notice:** `v4.1.8` is the final release for **SPT 4.1.7**. Ongoing development has moved to **[DadGamerMode_SPT_5.0](https://github.com/RDPrint/DadGamerMode_SPT_5.0)**.
+
 > **Credits & Ownership Notice**  
 > All original code and the original idea are the property of **[dvize](https://github.com/dvize/DadGamerMode)**.  
 > This fork and update exist solely to keep the mod working on SPT 4.1.7.
@@ -10,7 +12,7 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
+Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.8** to configure:
 
 - **1. Health**
   - **Godmode**: Invincible to all damage except fall damage.
@@ -30,8 +32,10 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
   - **Enemy Damage Multiplier**: Scale damage dealt to enemies.
   - **Item Total Weight %**: Scale total carried equipment weight.
   - **Enemy Stormtrooper Aim** & **Enemy Aim Accuracy** (`25%`, `50%`, `75%`, `100%`): Reduces aim accuracy for all AI enemies including raid bosses, changeable live mid-raid.
+  - **Faster Loot Search** & **Loot Search Speed** (`Instant`, `2x Faster`, `5x Faster`, `10x Faster`): Speeds up or makes instant searching containers, rigs, pockets, and backpacks, changeable live mid-raid.
 - **4. Pause**
   - **Enable Pause**: Enables full in-raid pausing.
+  - **Auto-Pause on Alt-Tab**: Automatically pauses the raid when the game loses window focus (e.g., Alt-Tab).
   - **Pause Hotkey** (default: **`End`**): Selectable hotkey to freeze/unfreeze the entire game during a raid (disabled in Hideout). Freezes simulation, AI, physics, health/effect ticks, player input, and game audio, and pauses the raid countdown timer and time-of-day until resumed.
   - **Mute Audio When Paused**: Mutes all game audio while paused.
   - **Show Pause Banner**: Displays a centered `PAUSED` banner with elapsed pause time and the resume hotkey.
@@ -40,14 +44,19 @@ Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.7** to configure:
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.7.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.8.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory (e.g., `D:\SPT\`) so that `RDPrint.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\RDPrint.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.7**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.8**.
 
 ---
 
 ## Changelog
+
+### v4.1.8 (Final SPT 4.1.7 Release)
+- **New Feature — Faster Loot Search (`3. QOL`)**: Added a **Faster Loot Search** toggle and **Loot Search Speed** dropdown (`Instant`, `2x Faster`, `5x Faster`, `10x Faster`) to speed up searching containers, rigs, pockets, and backpacks (changeable live mid-raid).
+- **New Feature — Auto-Pause on Alt-Tab (`4. Pause`)**: Added an **Auto-Pause on Alt-Tab** toggle that automatically pauses the raid if the game loses window focus.
+- **Keep 1 Health Hardening**: Increased Harmony patch priority (`Priority.First`) and added `NaN`/`Infinity` damage guards so other health or combat mods cannot bypass **Keep 1 Health** protection.
 
 ### v4.1.7
 - **COD Mode Bleed & Limb Fix + Toggles (`2. COD`)**: Fixed COD Mode curing of light bleeds, heavy bleeds, fractures, and broken/blacked limbs, and added separate **CODMode Auto Heal Bleeds** and **CODMode Auto Heal Broken Limbs** checkboxes.

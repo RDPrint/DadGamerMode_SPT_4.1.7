@@ -18,6 +18,7 @@ namespace RDPrint.DadGamerMode.Patches
         }
 
         [PatchPrefix]
+        [HarmonyPriority(Priority.First)]
         private static bool Prefix(ActiveHealthController __instance, EBodyPart bodyPart)
         {
             try
@@ -74,6 +75,7 @@ namespace RDPrint.DadGamerMode.Patches
         }
 
         [PatchPrefix]
+        [HarmonyPriority(Priority.First)]
         private static bool Prefix(ActiveHealthController __instance, EBodyPart bodyPart)
         {
             try
@@ -115,6 +117,7 @@ namespace RDPrint.DadGamerMode.Patches
         }
 
         [PatchPrefix]
+        [HarmonyPriority(Priority.First)]
         private static bool Prefix(ActiveHealthController __instance)
         {
             try
