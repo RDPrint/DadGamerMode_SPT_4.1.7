@@ -26,14 +26,29 @@ namespace RDPrint.DadGamerMode.Features
 
         private void Start()
         {
-            player = Singleton<GameWorld>.Instance.MainPlayer;
+            ResolvePlayer();
             dadGamerPlugin.NoFallingDamage.SettingChanged += OnNoFallingDamageChanged;
             Logger.LogDebug("DadGamerMode: Setting No Falling Damage");
         }
 
+        private bool ResolvePlayer()
+        {
+            if (player != null)
+            {
+                return true;
+            }
+
+            if (Singleton<GameWorld>.Instantiated && Singleton<GameWorld>.Instance != null)
+            {
+                player = Singleton<GameWorld>.Instance.MainPlayer;
+            }
+
+            return player != null;
+        }
+
         private void OnNoFallingDamageChanged(object sender, EventArgs e)
         {
-            if (!dadGamerPlugin.NoFallingDamage.Value && player != null && player.MovementContext != null)
+            if (!dadGamerPlugin.NoFallingDamage.Value && ResolvePlayer() && player.MovementContext != null)
             {
                 // Restore EFT's dynamic weight-based FallSafeHeight instead of hardcoding 1.8m
                 player.MovementContext.WeightRelatedValuesUpdated();
@@ -47,7 +62,7 @@ namespace RDPrint.DadGamerMode.Features
                 return;
             }
 
-            if (player == null || player.ActiveHealthController == null)
+            if (!ResolvePlayer() || player.ActiveHealthController == null)
             {
                 return;
             }
@@ -65,7 +80,7 @@ namespace RDPrint.DadGamerMode.Features
 
         internal static void Enable()
         {
-            if (Singleton<IBotGame>.Instantiated)
+            if (Singleton<IBotGame>.Instantiated && Singleton<GameWorld>.Instance != null)
             {
                 var gameWorld = Singleton<GameWorld>.Instance;
                 gameWorld.GetOrAddComponent<NoFallingDamageComponent>();

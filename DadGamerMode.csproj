@@ -140,6 +140,10 @@
       <HintPath>references\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>references\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
       <HintPath>references\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>False</Private>
@@ -147,6 +151,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConfigurationManagerAttributes.cs" />
+    <Compile Include="Features\ArcadeComponent.cs" />
     <Compile Include="Features\CODMode.cs" />
     <Compile Include="Features\Hydration.cs" />
     <Compile Include="Features\Energy.cs" />
@@ -155,6 +160,7 @@
     <Compile Include="Features\PauseComponent.cs" />
     <Compile Include="Features\FallingDamage.cs" />
     <Compile Include="Patches\ApplyDamage.cs" />
+    <Compile Include="Patches\ArcadeGameplayPatches.cs" />
     <Compile Include="Patches\DestroyBodyPart.cs" />
     <Compile Include="Patches\InstantConstructionPatch.cs" />
     <Compile Include="Patches\InstantProductionPatch.cs" />
@@ -168,6 +174,7 @@
     <Compile Include="Patches\ConfigMenuStylePatches.cs" />
     <Compile Include="Patches\ExtractPatches.cs" />
     <Compile Include="Patches\GunplayPatches.cs" />
+    <Compile Include="Patches\IgnoreEnemyArmorPatches.cs" />
     <Compile Include="Patches\LootingTweaksPatches.cs" />
     <Compile Include="Patches\MedsSpeedPatch.cs" />
     <Compile Include="Patches\MiscPatches.cs" />

@@ -99,7 +99,9 @@ namespace RDPrint.DadGamerMode.Patches
             {
                 ExfiltrationPoint[] points = controller.EligiblePoints(mainPlayer.Profile);
                 SecretExfiltrationPoint[] secretPoints = controller.SecretEligiblePoints();
-                float seconds = game.GameTimer.SessionTime.HasValue ? (float)game.GameTimer.SessionTime.Value.TotalSeconds : 0f;
+                float seconds = game.GameTimer.EscapeDateTime.HasValue
+                    ? Math.Max(0f, game.GameTimer.EscapeTimeSeconds())
+                    : (game.GameTimer.SessionTime.HasValue ? (float)game.GameTimer.SessionTime.Value.TotalSeconds : 0f);
                 gameUi.TimerPanel.SetTime(
                     DateTime.UtcNow,
                     mainPlayer.Side,

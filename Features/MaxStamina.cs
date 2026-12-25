@@ -25,7 +25,22 @@ namespace RDPrint.DadGamerMode.Features
 
         private void Start()
         {
-            player = Singleton<GameWorld>.Instance.MainPlayer;
+            ResolvePlayer();
+        }
+
+        private bool ResolvePlayer()
+        {
+            if (player != null)
+            {
+                return true;
+            }
+
+            if (Singleton<GameWorld>.Instantiated && Singleton<GameWorld>.Instance != null)
+            {
+                player = Singleton<GameWorld>.Instance.MainPlayer;
+            }
+
+            return player != null;
         }
 
         private void Update()
@@ -35,7 +50,7 @@ namespace RDPrint.DadGamerMode.Features
                 return;
             }
 
-            if (player == null || player.Physical == null)
+            if (!ResolvePlayer() || player.Physical == null)
             {
                 return;
             }
@@ -50,7 +65,7 @@ namespace RDPrint.DadGamerMode.Features
 
         public static void Enable()
         {
-            if (Singleton<IBotGame>.Instantiated)
+            if (Singleton<IBotGame>.Instantiated && Singleton<GameWorld>.Instance != null)
             {
                 var gameWorld = Singleton<GameWorld>.Instance;
                 gameWorld.GetOrAddComponent<MaxStaminaComponent>();

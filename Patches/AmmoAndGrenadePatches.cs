@@ -204,6 +204,12 @@ namespace RDPrint.DadGamerMode.Patches
 
             _pendingMagRefills.Remove(oldMag.Id);
 
+            // If the reload was interrupted/cancelled before the magazine moved out of the weapon, don't refill it.
+            if (oldMag.Parent?.Container?.ParentItem is Weapon)
+            {
+                return;
+            }
+
             InventoryController invController = op.Player.InventoryController;
             if (invController == null || oldMag.Cartridges == null)
             {
