@@ -10,7 +10,7 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.9**) to configure:
+Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.10**) to configure:
 
 ### 1. Health & Damage
 - **Godmode** *(default: Off)* - Makes you invincible to all damage except fall damage.
@@ -95,14 +95,17 @@ Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.9.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.10.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory so that `RDPrint.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\RDPrint.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.9**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.10**.
 
 ---
 
 ## Changelog
+
+### v4.1.10
+- **Slow / Freeze Raid Timer Extraction Fix (`8. Raid Timer`)**: Updated **Slow Raid Timer** and **Freeze Raid Timer** to extend `SessionTime` and the escape deadline instead of shifting `StartDateTime` (`PastTime`), so extraction countdowns finish right when the HUD extract timer reaches `00:00` regardless of the raid timer multiplier.
 
 ### v4.1.9
 - **Feature Parity Backport from SPT 5.0 (`v5.0.2`–`v5.0.7`)**:

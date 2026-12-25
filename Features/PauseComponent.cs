@@ -341,8 +341,26 @@ namespace RDPrint.DadGamerMode.Features
                 return;
             }
 
-            ShiftGameTimer(shiftAmount);
+            ExtendRaidDeadline(shiftAmount);
             ShiftPanelDateTime(_mainTimerPanel, shiftAmount);
+        }
+
+        private void ExtendRaidDeadline(TimeSpan extendAmount)
+        {
+            if (_gameTimer == null)
+            {
+                return;
+            }
+
+            if (_gameTimer._escapeDateTime.HasValue)
+            {
+                _gameTimer._escapeDateTime = _gameTimer._escapeDateTime.Value.Add(extendAmount);
+            }
+
+            if (_gameTimer.SessionTime.HasValue)
+            {
+                _gameTimer.SessionTime = _gameTimer.SessionTime.Value.Add(extendAmount);
+            }
         }
 
         private void ShiftGameTimer(TimeSpan shiftAmount)
