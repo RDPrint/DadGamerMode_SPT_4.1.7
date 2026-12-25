@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <TargetFrameworkProfile />
-    <LangVersion>5</LangVersion>
+    <LangVersion>latest</LangVersion>
     <NoStdLib>true</NoStdLib>
     <NoConfig>true</NoConfig>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
@@ -162,6 +162,17 @@
     <Compile Include="Patches\OnWeightUpdatedPatch.cs" />
     <Compile Include="Patches\PausePatches.cs" />
     <Compile Include="Patches\StormtrooperAimPatch.cs" />
+    <Compile Include="Features\PredatorVisionComponent.cs" />
+    <Compile Include="Patches\AmmoAndGrenadePatches.cs" />
+    <Compile Include="Patches\ArmorDurabilityPatch.cs" />
+    <Compile Include="Patches\ConfigMenuStylePatches.cs" />
+    <Compile Include="Patches\ExtractPatches.cs" />
+    <Compile Include="Patches\GunplayPatches.cs" />
+    <Compile Include="Patches\LootingTweaksPatches.cs" />
+    <Compile Include="Patches\MedsSpeedPatch.cs" />
+    <Compile Include="Patches\MiscPatches.cs" />
+    <Compile Include="Patches\MovementSurvivalPatches.cs" />
+    <Compile Include="Patches\StaminaRegenPatch.cs" />
     <Compile Include="Plugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VersionChecker\TarkovVersion.cs" />

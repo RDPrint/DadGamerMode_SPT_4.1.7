@@ -10,8 +10,6 @@ namespace RDPrint.DadGamerMode.Patches
 {
     internal class DestroyBodyPartPatch : ModulePatch
     {
-        private static readonly EBodyPart[] critBodyParts = { EBodyPart.Stomach, EBodyPart.Head, EBodyPart.Chest };
-
         protected override MethodBase GetTargetMethod()
         {
             return AccessTools.Method(typeof(ActiveHealthController), "DestroyBodyPart");
@@ -34,21 +32,6 @@ namespace RDPrint.DadGamerMode.Patches
                     if (bodyPart == EBodyPart.Head && dadGamerPlugin.IgnoreHeadShotDamage.Value)
                     {
                         return false;
-                    }
-
-                    // If CODMode is enabled and bleeding damage is disabled
-                    if (dadGamerPlugin.CODModeToggle.Value && !dadGamerPlugin.CODBleedingDamageToggle.Value)
-                    {
-                        return false;
-                    }
-
-                    // If bleeding damage is enabled, we don't want to destroy critical body parts
-                    if (dadGamerPlugin.CODModeToggle.Value && dadGamerPlugin.CODBleedingDamageToggle.Value)
-                    {
-                        if (Array.Exists(critBodyParts, element => element == bodyPart))
-                        {
-                            return false;
-                        }
                     }
 
                     // If keep1Health is enabled
@@ -128,11 +111,6 @@ namespace RDPrint.DadGamerMode.Patches
                 }
 
                 if (dadGamerPlugin.Godmode.Value || dadGamerPlugin.Keep1Health.Value)
-                {
-                    return false;
-                }
-
-                if (dadGamerPlugin.CODModeToggle.Value && !dadGamerPlugin.CODBleedingDamageToggle.Value)
                 {
                     return false;
                 }

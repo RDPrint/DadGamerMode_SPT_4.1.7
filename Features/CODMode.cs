@@ -141,7 +141,7 @@ namespace RDPrint.DadGamerMode.Features
             }
         }
 
-        private void ClearDebuffsAndRestoreLimbs()
+        private void ClearStatusDebuffs()
         {
             if (healthController == null)
             {
@@ -159,6 +159,11 @@ namespace RDPrint.DadGamerMode.Features
                 {
                     for (int i = effects.Count - 1; i >= 0; i--)
                     {
+                        if (i >= effects.Count)
+                        {
+                            continue;
+                        }
+
                         ActiveHealthController.Effect effectObj = effects[i];
                         if (IsRemovableCODEffect(effectObj))
                         {
@@ -167,23 +172,28 @@ namespace RDPrint.DadGamerMode.Features
                     }
                 }
             }
+        }
 
-            if (healBrokenLimbs && healthController.BodyState != null)
+        private void RestoreDestroyedLimbs()
+        {
+            if (healthController == null || !dadGamerPlugin.CODAutoHealBrokenLimbs.Value || healthController.BodyState == null)
             {
-                foreach (var limb in bodyPartsDict)
-                {
-                    if (limb == EBodyPart.Head || limb == EBodyPart.Chest)
-                    {
-                        continue;
-                    }
+                return;
+            }
 
-                    BaseHealthController<ActiveHealthController.Effect>.BodyPartState bodyPartState;
-                    if (healthController.BodyState.TryGetValue(limb, out bodyPartState)
-                        && bodyPartState != null
-                        && bodyPartState.IsDestroyed)
-                    {
-                        healthController.RestoreBodyPart(limb, 1f);
-                    }
+            foreach (var limb in bodyPartsDict)
+            {
+                if (limb == EBodyPart.Head || limb == EBodyPart.Chest)
+                {
+                    continue;
+                }
+
+                BaseHealthController<ActiveHealthController.Effect>.BodyPartState bodyPartState;
+                if (healthController.BodyState.TryGetValue(limb, out bodyPartState)
+                    && bodyPartState != null
+                    && bodyPartState.IsDestroyed)
+                {
+                    healthController.RestoreBodyPart(limb, 1f);
                 }
             }
         }
@@ -227,7 +237,7 @@ namespace RDPrint.DadGamerMode.Features
                     {
                         _needsEffectCleanup = false;
                         _cleanupTimer = 0f;
-                        ClearDebuffsAndRestoreLimbs();
+                        ClearStatusDebuffs();
                     }
                 }
 
@@ -254,7 +264,8 @@ namespace RDPrint.DadGamerMode.Features
         {
             if (isRegenerating && dadGamerPlugin.CODModeToggle.Value && healthController != null && healthController.BodyState != null)
             {
-                ClearDebuffsAndRestoreLimbs();
+                ClearStatusDebuffs();
+                RestoreDestroyedLimbs();
 
                 float healRate = dadGamerPlugin.CODModeHealRate.Value;
 

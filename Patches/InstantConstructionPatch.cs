@@ -18,34 +18,49 @@ namespace RDPrint.DadGamerMode.Patches
         [PatchPrefix]
         private static bool Prefix(ref Task __result, AreaData __instance, int timestamp, bool alreadyUnderConstructing)
         {
-            if (dadGamerPlugin.InstantConstructionEnabled.Value)
+            try
             {
-                if (__instance == null)
+                if (dadGamerPlugin.InstantConstructionEnabled.Value)
                 {
-                    __result = Task.CompletedTask;
+                    if (__instance == null)
+                    {
+                        __result = Task.CompletedTask;
+                        return false;
+                    }
+
+                    __result = InstantCompleteConstruction(__instance, timestamp);
                     return false;
                 }
-
-                __result = InstantCompleteConstruction(__instance, timestamp);
-                return false;
             }
+            catch (System.Exception ex)
+            {
+                dadGamerPlugin.Logger?.LogError(ex);
+            }
+
             return true;
         }
 
         private static async Task InstantCompleteConstruction(AreaData __instance, int timestamp)
         {
-            await Task.Yield();
-
-            if (__instance == null || __instance.CurrentStage == null)
+            try
             {
-                return;
-            }
+                await Task.Yield();
 
-            Stage currentStage = __instance.CurrentStage;
-            currentStage.Waiting = false;
-            __instance.Status = (__instance.CurrentLevel > 0) ? EAreaStatus.ReadyToInstallUpgrade : EAreaStatus.ReadyToInstallConstruct;
-            currentStage.ActionGoing = false;
-            currentStage.ActionReady = true;
+                if (__instance == null || __instance.CurrentStage == null)
+                {
+                    return;
+                }
+
+                Stage currentStage = __instance.CurrentStage;
+                currentStage.Waiting = false;
+                __instance.Status = (__instance.CurrentLevel > 0) ? EAreaStatus.ReadyToInstallUpgrade : EAreaStatus.ReadyToInstallConstruct;
+                currentStage.ActionGoing = false;
+                currentStage.ActionReady = true;
+            }
+            catch (System.Exception ex)
+            {
+                dadGamerPlugin.Logger?.LogError(ex);
+            }
         }
     }
 }

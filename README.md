@@ -2,8 +2,6 @@
 
 This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single Player Tarkov (SPT) 4.1.7** (Escape from Tarkov `0.16.9.5` / build `40743`).
 
-> **Maintenance Notice:** `v4.1.8` is the final release for **SPT 4.1.7**. Ongoing development has moved to **[DadGamerMode_SPT_5.0](https://github.com/RDPrint/DadGamerMode_SPT_5.0)**.
-
 > **Credits & Ownership Notice**  
 > All original code and the original idea are the property of **[dvize](https://github.com/dvize/DadGamerMode)**.  
 > This fork and update exist solely to keep the mod working on SPT 4.1.7.
@@ -12,65 +10,114 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and look for **RDPrint-DadGamerMode 4.1.8** to configure:
+Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.9**) to configure:
 
-- **1. Health**
-  - **Godmode**: Invincible to all damage except fall damage.
-  - **Keep 1 Health** (`All` / `Head And Thorax`): Prevents selected body parts from dropping below 1 HP or being destroyed.
-  - **Ignore Headshot Damage**: Negates incoming headshot damage.
-  - **Percentage Headshot Damage** / **% Damage Received Value (Only Head)** / **% Damage Received Value (All Body)**: Scale incoming damage percentages independently.
-- **2. COD**
-  - **CODMode**: Automatically regenerates body part HP over time after avoiding damage for **CODMode Heal Wait** seconds.
-  - **CODMode Bleeding Damage**: Toggle whether bleeding and fractures still apply while COD Mode is active.
-  - **CODMode Auto Heal Bleeds**: Automatically cures light and heavy bleeding when COD Mode heals.
-  - **CODMode Auto Heal Broken Limbs**: Automatically cures fractures and restores broken/blacked limbs when COD Mode heals.
-- **3. QOL**
-  - **No Falling Damage**: Removes fall damage.
-  - **Infinite Stamina / Energy / Hydration**: Prevents stamina, hands stamina, oxygen, energy, and hydration drain.
-  - **Instant Production / Instant Construction**: Instantly completes hideout item crafting (excluding Bitcoin farm/fuel) and hideout area construction/upgrades.
-  - **Enable Reload/Unload Mag Speed**: Adjust magazine load/unload time multipliers.
-  - **Enemy Damage Multiplier**: Scale damage dealt to enemies.
-  - **Item Total Weight %**: Scale total carried equipment weight.
-  - **Enemy Stormtrooper Aim** & **Enemy Aim Accuracy** (`25%`, `50%`, `75%`, `100%`): Reduces aim accuracy for all AI enemies including raid bosses, changeable live mid-raid.
-  - **Faster Loot Search** & **Loot Search Speed** (`Instant`, `2x Faster`, `5x Faster`, `10x Faster`): Speeds up or makes instant searching containers, rigs, pockets, and backpacks, changeable live mid-raid.
-- **4. Pause**
-  - **Enable Pause**: Enables full in-raid pausing.
-  - **Auto-Pause on Alt-Tab**: Automatically pauses the raid when the game loses window focus (e.g., Alt-Tab).
-  - **Pause Hotkey** (default: **`End`**): Selectable hotkey to freeze/unfreeze the entire game during a raid (disabled in Hideout). Freezes simulation, AI, physics, health/effect ticks, player input, and game audio, and pauses the raid countdown timer and time-of-day until resumed.
-  - **Mute Audio When Paused**: Mutes all game audio while paused.
-  - **Show Pause Banner**: Displays a centered `PAUSED` banner with elapsed pause time and the resume hotkey.
+### 1. Health & Damage
+- **Godmode** *(default: Off)* - Makes you invincible to all damage except fall damage.
+- **Keep 1 Health** *(default: Off)* - Prevents selected body parts from dropping below 1 HP or being destroyed.
+  - **Protected Body Parts** *(default: All; choices: All, Head And Thorax)* - Select which body parts Keep 1 Health protects.
+- **Ignore Headshot Damage** *(default: Off)* - Ignores incoming headshot damage.
+- **Custom Headshot Damage** *(default: Off)* - Scales headshot damage separately (overrides All-Body Damage Taken %).
+  - **Headshot Damage Taken %** *(default: 100%; range: 0%–100%)* - Headshot damage percentage when Custom Headshot Damage is enabled.
+- **All-Body Damage Taken %** *(default: 100%; range: 0%–100%)* - Incoming damage percentage across all body parts (100% is normal).
+- **No Equipment Durability Loss** *(default: Off)* - Prevents equipped armor, ballistic plates, helmets, and visors from taking durability damage or cracking when hit.
+- **Faster Med & Surgery** *(default: Off)* - Speeds up medkits, bandages, splints, stimulators, and CMS/Surv12 surgery kits (changeable mid-raid).
+  - **Med & Surgery Speed** *(default: 2x Faster; choices: 2x Faster, 5x Faster, 10x Faster, Instant)* - Speed preset when Faster Med & Surgery is enabled.
+- **Faster Eating & Drinking** *(default: Off)* - Speeds up food and drink animations and consumption (5x faster, changeable mid-raid).
+
+### 2. COD Regen
+- **Enable COD Mode** *(default: Off)* - Gradually regenerates lost health over time after avoiding damage.
+  - **Heal Rate (HP/s)** *(default: 10; range: 0–100)* - Health restored per second while regenerating.
+  - **Heal Delay (Seconds)** *(default: 10; range: 0–600)* - Seconds without taking damage before COD Mode regeneration begins.
+  - **Keep Bleeds & Fractures** *(default: Off)* - When enabled, bleeding and fractures still apply while COD Mode is active.
+  - **Auto-Heal Bleeds** *(default: On)* - Automatically cures light and heavy bleeding when COD Mode heals.
+  - **Auto-Heal Broken Limbs** *(default: On)* - Automatically heals fractures and restores blacked limbs when COD Mode heals.
+- **Stamina regen rate** *(default: 1x (Normal); choices: 1x (Normal), x2, x5, x10)* - Multiplies stamina, hands stamina, and oxygen regeneration rate.
+
+### 3. Gunplay
+- **Infinite Ammo** *(default: Off)* - Currently loaded ammo does not diminish when firing (supports box/internal magazines, chambers, revolvers, break-actions, and underbarrel grenade launchers).
+- **Auto Reload Magazines** *(default: Off)* - Automatically refills magazines returned to your rig, pockets, or bag during a reload even with no loose ammo (skips quick-reload ground drops).
+- **Unlimited Grenades** *(default: Off)* - Replenishes thrown frag, flashbang, smoke, and impact grenades back to your rig/pockets and keeps 4–9 hotbar binds (excludes tripwires).
+- **No Weapon Jams / Malfunctions** *(default: Off)* - Prevents weapon jams, misfires, failures to feed/eject, and overheat malfunctions.
+- **Weapon Recoil Reduction %** *(default: 0%; range: 0%–100%)* - Reduces weapon recoil kick (0% = normal recoil, 100% = zero recoil).
+- **No Weapon Durability Loss** *(default: Off)* - Keeps weapons at full condition across shots and prevents overheat wear.
+- **Custom Mag Load/Unload Speed** *(default: Off)* - Enables custom magazine reload and unload speed multipliers.
+  - **Reload Time Multiplier** *(default: 0.85; range: 0.00–0.85)* - Magazine reload time multiplier (lower is faster, 0 is instant).
+  - **Unload Time Multiplier** *(default: 0.30; range: 0.00–0.30)* - Magazine unload time multiplier (lower is faster, 0 is instant).
+
+### 4. Combat & AI
+- **Enemy Damage Multiplier** *(default: 1; range: 1–20)* - Increases damage dealt to enemies (1 is normal; does not increase damage done to you).
+- **Enemy Stormtrooper Aim** *(default: Off)* - Reduces aim accuracy for all AI enemies, including raid bosses (changeable mid-raid).
+  - **Enemy Aim Accuracy** *(default: 50%; choices: 25%, 50%, 75%, 100%)* - Accuracy preset for all enemies when Enemy Stormtrooper Aim is enabled (100% is normal).
+
+### 5. Movement & Survival
+- **No Falling Damage** *(default: Off)* - Removes all falling damage.
+- **Infinite Stamina** *(default: Off)* - Stamina and oxygen never drain.
+- **Infinite Energy** *(default: Off)* - Energy never drains so no eating is required.
+- **Infinite Hydration** *(default: Off)* - Hydration never drains so no drinking is required.
+- **Item Weight %** *(default: 100%; range: 0%–100%)* - Percentage of normal item weight (100% = normal; set before entering raid).
+- **No Concussion / Blur / Tunnel Vision** *(default: Off)* - Disables grenade concussion, ear-ringing, flashbang stun, screen blur, and tunnel vision effects.
+- **No Armor / Rig Speed & Turn Penalties** *(default: Off)* - Removes movement speed and mouse turn penalties from armor, rigs, and backpacks.
+
+### 6. Looting Tweaks
+- **Faster Loot Search** *(default: Off)* - Speeds up searching containers, rigs, pockets, and backpacks (changeable mid-raid).
+  - **Loot Search Speed** *(default: 2x Faster; choices: Instant, 2x Faster, 5x Faster, 10x Faster)* - Search speed preset when Faster Loot Search is enabled.
+- **Faster Container / Key Speed** *(default: Off)* - Speeds up opening containers and unlocking/opening doors (changeable mid-raid).
+  - **Container / Key Speed** *(default: 2x Faster; choices: 2x Faster, 5x Faster, Instant)* - Speed preset when Faster Container / Key Speed is enabled.
+- **Unlimited Key & Keycard Uses** *(default: Off)* - Prevents keys and door keycards from losing uses or being discarded when unlocking.
+
+### 7. Hideout
+- **Instant Production** *(default: Off)* - Produces hideout crafting items instantly (excludes Bitcoin farm and fuel).
+- **Instant Construction** *(default: Off)* - Constructs and upgrades hideout areas instantly.
+
+### 8. Raid Timer
+- **Freeze Raid Timer** *(default: Off)* - Completely stops the raid countdown timer so you never go MIA (takes precedence over Slow Raid Timer).
+- **Slow Raid Timer** *(default: Off)* - Slows down the raid countdown timer by the selected multiplier (overridden if Freeze Raid Timer is enabled).
+  - **Raid Timer Speed** *(default: 2x Slower; choices: 2x Slower, 3x Slower, 4x Slower, 5x Slower)* - Countdown slowdown preset when Slow Raid Timer is enabled.
+
+### 9. Pause
+- **Enable Pause** *(default: Off)* - Enables the full game pause hotkey during raids (disabled in Hideout).
+- **Auto-Pause on Alt-Tab** *(default: Off)* - Automatically pauses the raid when the game loses window focus.
+- **Pause Hotkey** *(default: End)* - Hotkey to pause and unpause the entire game and raid timer.
+- **Mute Audio When Paused** *(default: On)* - Mutes all game audio while paused.
+- **Show Pause Banner** *(default: On)* - Displays a PAUSED overlay banner while paused.
+
+### 10. Extract
+- **Use any extraction point** *(default: Off)* - Allows extracting solo from any active PMC, Scav, or Co-op extraction point regardless of spawn side or faction.
+
+### 11. Misc
+- **Unlock any door** *(default: Off)* - Unlock key-locked or keycard doors, trunks, and locked containers without needing the key or keycard in your inventory (excludes non-key power/map-edge doors).
+- **Predator Mode** *(default: Off)* - Cycles full-screen thermal (`White Hot`, `Black Hot`, `Fusion`, `Rainbow`) and night vision (`Green NVG`, `White Phosphor NVG`) modes during raids without equipping goggles (resets to Normal on raid exit).
+  - **Vision Cycle Hotkey** *(default: H)* - Hotkey to cycle Predator Mode presets.
+  - **Show Vision Mode Name Popup** *(default: On)* - Shows a brief on-screen vision mode name popup when cycling presets.
 
 ---
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.8.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
-2. Extract the archive into your SPT root directory (e.g., `D:\SPT\`) so that `RDPrint.DadGamerMode.dll` is placed at:
+1. Download `DadGamerMode-v4.1.9.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+2. Extract the archive into your SPT root directory so that `RDPrint.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\RDPrint.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.8**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.9**.
 
 ---
 
 ## Changelog
 
-### v4.1.8 (Final SPT 4.1.7 Release)
-- **New Feature — Faster Loot Search (`3. QOL`)**: Added a **Faster Loot Search** toggle and **Loot Search Speed** dropdown (`Instant`, `2x Faster`, `5x Faster`, `10x Faster`) to speed up searching containers, rigs, pockets, and backpacks (changeable live mid-raid).
-- **New Feature — Auto-Pause on Alt-Tab (`4. Pause`)**: Added an **Auto-Pause on Alt-Tab** toggle that automatically pauses the raid if the game loses window focus.
-- **Keep 1 Health Hardening**: Increased Harmony patch priority (`Priority.First`) and added `NaN`/`Infinity` damage guards so other health or combat mods cannot bypass **Keep 1 Health** protection.
+### v4.1.9
+- **Feature Parity Backport from SPT 5.0 (`v5.0.2`–`v5.0.7`)**:
+  - **Health & Damage**: Added **No Equipment Durability Loss**, **Faster Med & Surgery** (`2x Faster`, `5x Faster`, `10x Faster`, `Instant`), and **Faster Eating & Drinking**.
+  - **COD Regen**: Added **Stamina regen rate** (`1x (Normal)`, `x2`, `x5`, `x10`).
+  - **Gunplay**: Added **Infinite Ammo**, **Auto Reload Magazines**, **Unlimited Grenades**, **No Weapon Jams / Malfunctions**, **Weapon Recoil Reduction %**, and **No Weapon Durability Loss**, and moved magazine load/unload settings here.
+  - **Movement & Survival**: Added **No Concussion / Blur / Tunnel Vision** and **No Armor / Rig Speed & Turn Penalties**.
+  - **Looting Tweaks**: Added **Faster Container / Key Speed** and **Unlimited Key & Keycard Uses**.
+  - **Raid Timer**: Added **Freeze Raid Timer** and **Slow Raid Timer** (`2x Slower`–`5x Slower`) with smooth sub-tick timer tracking.
+  - **Extract**: Added **Use any extraction point** (extract solo from any PMC, Scav, or Co-op extract).
+  - **Misc**: Added **Unlock any door** (keyless unlock on key/keycard doors, trunks, and containers) and **Predator Mode** (default hotkey `H` with optional **Show Vision Mode Name Popup**).
+  - **Menu & Stability**: Reorganized the F12 menu into 11 bold, spaced sections (preserving existing settings), fixed **COD Regen** making players unkillable when **Godmode** and **Keep 1 Health** were disabled, fixed cascading debuff removal bounds in COD Mode, and added defensive exception guards on Hideout patches.
 
-### v4.1.7
-- **COD Mode Bleed & Limb Fix + Toggles (`2. COD`)**: Fixed COD Mode curing of light bleeds, heavy bleeds, fractures, and broken/blacked limbs, and added separate **CODMode Auto Heal Bleeds** and **CODMode Auto Heal Broken Limbs** checkboxes.
-- **New Feature — Enemy Stormtrooper Aim (`3. QOL`)**: Added an **Enemy Stormtrooper Aim** toggle and **Enemy Aim Accuracy** dropdown (`25%`, `50%`, `75%`, `100%`) that scales AI aim scatter (including raid bosses) live mid-raid.
-- **Keep 1 Health Fix**: Fixed **Keep 1 Health** (both `"All"` and `"Head And Thorax"` modes) so protected body parts clamp cleanly at **1 HP** and cannot be dropped below 1 HP or killed via spillover damage or lethal checks.
-- **Fix — Fall Damage & Weight Scaling**: Fixed an issue where leaving **No Falling Damage** disabled forced your safe fall height down as if you were heavily overweight, instead of scaling normally with your actual or reduced weight.
-- **New Feature — Full Raid Pause (`4. Pause`)**:
-  - Added **Enable Pause** toggle and selectable **Pause Hotkey** (defaulting to **`End`**) in the F12 menu.
-  - Freezes the entire game (`Time.timeScale = 0`, `GameWorld` ticks, `ActiveHealthController.ManualUpdate`, and player controls) during active raids without allowing Hideout pausing.
-  - Freezes and shifts `GameTimer`, `EndByTimerScenario`, UI `TimerPanel` countdowns, and `GameDateTime` on unpause so the raid timer and time-of-day resume from the exact second you paused.
-  - Added **Mute Audio When Paused** (`AudioListener.pause`) and **Show Pause Banner** (`PAUSED` overlay with pause duration and resume prompt).
-- Changed BepInEx Mod GUID to `com.rdprint.DadGamerMode` (menu display is **RDPrint-DadGamerMode 4.1.7** per sp-mod.com naming guidelines).
-- Updated patches and features (`ApplyDamage`, `DestroyBodyPart`, `CODMode`, `MagReloadSpeed`, `InstantConstructionPatch`, `InstantProductionPatch`, `OnWeightUpdatedPatch`) for SPT 4.1.7 APIs.
-- Fixed headshot percentage stacking, `Keep1Health` `AtMinimum` gating, framerate-independent COD regeneration, and `MagReloadSpeed` config value restoration.
+### v4.1.8
+- Added **Faster Loot Search** and **Auto-Pause on Alt-Tab**; hardened **Keep 1 Health** patch priority and damage clamping.
 
 ---
 

@@ -20,29 +20,36 @@ namespace RDPrint.DadGamerMode.Patches
         [PatchPrefix]
         private static bool Prefix(ItemsProducerBase __instance, float deltaTime)
         {
-            if (dadGamerPlugin.InstantProductionEnabled.Value)
+            try
             {
-                if (__instance == null || __instance.ProducingItems == null)
+                if (dadGamerPlugin.InstantProductionEnabled.Value)
                 {
-                    return false;
-                }
-
-                // Filter itemsToComplete by removing bitcoin farm and fuel
-                List<KeyValuePair<string, ProducingItemController>> itemsToComplete =
-                    new List<KeyValuePair<string, ProducingItemController>>(__instance.ProducingItems);
-                itemsToComplete.RemoveAll(x => x.Key == "5d5589c1f934db045e6c5492" || x.Key == "5d5c205bd582a50d042a3c0e");
-
-                foreach (var kvp in itemsToComplete)
-                {
-                    BaseHideoutScheme scheme;
-                    if (__instance.Schemes != null && __instance.Schemes.TryGetValue(kvp.Key, out scheme))
+                    if (__instance == null || __instance.ProducingItems == null)
                     {
-                        __instance.CompleteProduction(kvp.Value, scheme);
+                        return true;
                     }
-                }
 
-                // Allow normal update processing for Bitcoin/excluded items
-                return true;
+                    // Filter itemsToComplete by removing bitcoin farm and fuel
+                    List<KeyValuePair<string, ProducingItemController>> itemsToComplete =
+                        new List<KeyValuePair<string, ProducingItemController>>(__instance.ProducingItems);
+                    itemsToComplete.RemoveAll(x => x.Key == "5d5589c1f934db045e6c5492" || x.Key == "5d5c205bd582a50d042a3c0e");
+
+                    foreach (var kvp in itemsToComplete)
+                    {
+                        BaseHideoutScheme scheme;
+                        if (__instance.Schemes != null && __instance.Schemes.TryGetValue(kvp.Key, out scheme))
+                        {
+                            __instance.CompleteProduction(kvp.Value, scheme);
+                        }
+                    }
+
+                    // Allow normal update processing for Bitcoin/excluded items
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                dadGamerPlugin.Logger?.LogError(ex);
             }
 
             return true;
