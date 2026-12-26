@@ -29,6 +29,6 @@ using VersionChecker;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("4.1.13.0")]
-[assembly: AssemblyFileVersion("4.1.13.0")]
+[assembly: AssemblyVersion("4.1.14.0")]
+[assembly: AssemblyFileVersion("4.1.14.0")]
 [assembly: TarkovVersion(40743)]
