@@ -28,7 +28,8 @@ namespace RDPrint.DadGamerMode.Patches
                         return false;
                     }
 
-                    __result = InstantCompleteConstruction(__instance, timestamp);
+                    CompleteAreaStage(__instance);
+                    __result = Task.CompletedTask;
                     return false;
                 }
             }
@@ -40,27 +41,18 @@ namespace RDPrint.DadGamerMode.Patches
             return true;
         }
 
-        private static async Task InstantCompleteConstruction(AreaData __instance, int timestamp)
+        internal static void CompleteAreaStage(AreaData areaData)
         {
-            try
+            if (areaData == null || areaData.CurrentStage == null)
             {
-                await Task.Yield();
-
-                if (__instance == null || __instance.CurrentStage == null)
-                {
-                    return;
-                }
-
-                Stage currentStage = __instance.CurrentStage;
-                currentStage.Waiting = false;
-                __instance.Status = (__instance.CurrentLevel > 0) ? EAreaStatus.ReadyToInstallUpgrade : EAreaStatus.ReadyToInstallConstruct;
-                currentStage.ActionGoing = false;
-                currentStage.ActionReady = true;
+                return;
             }
-            catch (System.Exception ex)
-            {
-                dadGamerPlugin.Logger?.LogError(ex);
-            }
+
+            Stage currentStage = areaData.CurrentStage;
+            currentStage.Waiting = false;
+            areaData.Status = (areaData.CurrentLevel > 0) ? EAreaStatus.ReadyToInstallUpgrade : EAreaStatus.ReadyToInstallConstruct;
+            currentStage.ActionGoing = false;
+            currentStage.ActionReady = true;
         }
     }
 }

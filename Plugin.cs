@@ -13,7 +13,7 @@ using VersionChecker;
 
 namespace RDPrint.DadGamerMode
 {
-    [BepInPlugin("com.rdprint.DadGamerMode", "RDPrint-DadGamerMode", "4.1.12")]
+    [BepInPlugin("com.rdprint.DadGamerMode", "RDPrint-DadGamerMode", "4.1.13")]
     [BepInDependency("com.SPT.core", "4.1.0")]
     public class dadGamerPlugin : BaseUnityPlugin
     {

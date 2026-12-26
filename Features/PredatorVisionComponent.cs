@@ -402,9 +402,16 @@ namespace RDPrint.DadGamerMode.Features
         private void OnDestroy()
         {
             dadGamerPlugin.PredatorModeEnabled.SettingChanged -= OnPredatorSettingChanged;
-            if (CurrentMode != PredatorVisionMode.Normal)
+            try
             {
-                ApplyMode(PredatorVisionMode.Normal, showToast: false, restoreGearVision: false);
+                if (CurrentMode != PredatorVisionMode.Normal && CameraManager.Exist && CameraManager.Instance != null)
+                {
+                    ApplyMode(PredatorVisionMode.Normal, showToast: false, restoreGearVision: false);
+                }
+            }
+            catch
+            {
+                // Ignore teardown race when camera effects are already destroyed during raid exit.
             }
             CurrentMode = PredatorVisionMode.Normal;
         }

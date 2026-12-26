@@ -64,6 +64,7 @@ namespace RDPrint.DadGamerMode.Features
             _pendingShiftTicks = 0.0;
             dadGamerPlugin.PauseEnabled.SettingChanged += OnPauseSettingChanged;
             dadGamerPlugin.AutoPauseOnFocusLoss.SettingChanged += OnPauseSettingChanged;
+            dadGamerPlugin.PauseAudio.SettingChanged += OnPauseAudioSettingChanged;
         }
 
         private void OnPauseSettingChanged(object sender, EventArgs e)
@@ -71,6 +72,14 @@ namespace RDPrint.DadGamerMode.Features
             if (!dadGamerPlugin.PauseEnabled.Value && !dadGamerPlugin.AutoPauseOnFocusLoss.Value && IsPaused)
             {
                 Unpause();
+            }
+        }
+
+        private void OnPauseAudioSettingChanged(object sender, EventArgs e)
+        {
+            if (IsPaused)
+            {
+                AudioListener.pause = dadGamerPlugin.PauseAudio.Value;
             }
         }
 
@@ -107,7 +116,7 @@ namespace RDPrint.DadGamerMode.Features
                 return;
             }
 
-            if ((pauseEnabled || IsPaused) && dadGamerPlugin.PauseHotkey.Value.IsDown())
+            if ((pauseEnabled || IsPaused) && (IsPaused || GUIUtility.keyboardControl == 0) && dadGamerPlugin.PauseHotkey.Value.IsDown())
             {
                 if (IsPaused)
                 {
@@ -450,6 +459,7 @@ namespace RDPrint.DadGamerMode.Features
         {
             dadGamerPlugin.PauseEnabled.SettingChanged -= OnPauseSettingChanged;
             dadGamerPlugin.AutoPauseOnFocusLoss.SettingChanged -= OnPauseSettingChanged;
+            dadGamerPlugin.PauseAudio.SettingChanged -= OnPauseAudioSettingChanged;
 
             if (IsPaused)
             {

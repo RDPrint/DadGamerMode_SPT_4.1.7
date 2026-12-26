@@ -84,7 +84,11 @@ namespace RDPrint.DadGamerMode.Patches
                 _groupNameField = groupDataType != null ? AccessTools.Field(groupDataType, "Name") : null;
                 _groupSettingsField = groupDataType != null ? AccessTools.Field(groupDataType, "Settings") : null;
 
-                if (_categoriesField != null && _groupNameField != null && _groupSettingsField != null)
+                if (_categoriesField != null
+                    && _groupNameField != null
+                    && _groupSettingsField != null
+                    && !_groupSettingsField.FieldType.IsAbstract
+                    && !_groupSettingsField.FieldType.IsInterface)
                 {
                     _emptySettingsList = Activator.CreateInstance(_groupSettingsField.FieldType);
                     _supportsCollapse = _emptySettingsList != null;
@@ -296,8 +300,8 @@ namespace RDPrint.DadGamerMode.Patches
             ConfigMenuStyleHelpers.BeginPluginDraw(__instance, plugin);
         }
 
-        [PatchPostfix]
-        private static void Postfix()
+        [PatchFinalizer]
+        private static void Finalizer()
         {
             ConfigMenuStyleHelpers.EndPluginDraw();
         }
