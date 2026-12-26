@@ -140,6 +140,10 @@
       <HintPath>references\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>references\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.PhysicsModule">
       <HintPath>references\UnityEngine.PhysicsModule.dll</HintPath>
       <Private>False</Private>
@@ -159,6 +163,7 @@
     <Compile Include="Features\MaxStamina.cs" />
     <Compile Include="Features\PauseComponent.cs" />
     <Compile Include="Features\FallingDamage.cs" />
+    <Compile Include="Features\PartyAndPaintComponent.cs" />
     <Compile Include="Patches\ApplyDamage.cs" />
     <Compile Include="Patches\ArcadeGameplayPatches.cs" />
     <Compile Include="Patches\DestroyBodyPart.cs" />
@@ -173,6 +178,7 @@
     <Compile Include="Patches\ArmorDurabilityPatch.cs" />
     <Compile Include="Patches\ConfigMenuStylePatches.cs" />
     <Compile Include="Patches\ExtractPatches.cs" />
+    <Compile Include="Patches\FunVisualAudioPatches.cs" />
     <Compile Include="Patches\GunplayPatches.cs" />
     <Compile Include="Patches\IgnoreEnemyArmorPatches.cs" />
     <Compile Include="Patches\LootingTweaksPatches.cs" />
@@ -183,6 +189,9 @@
     <Compile Include="Plugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VersionChecker\TarkovVersion.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\party_horn.wav" />
   </ItemGroup>
   <ItemGroup>
     <None Include="VersionChecker\setbuild.ps1" />

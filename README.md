@@ -10,7 +10,7 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.11**) to configure:
+Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.12**) to configure:
 
 ### 1. Health & Damage
 - **Godmode** *(default: Off)* - Makes you invincible to all damage except fall damage.
@@ -110,19 +110,32 @@ Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.
   - **Fire Rate Multiplier** *(default: 2x; choices: 2x, 3x, 5x)* - Fire rate multiplier when Turbo Fire Rate is enabled.
 - **Moon Jump** *(default: Off)* - Multiplies player jump height so you can clear obstacles and rooftops (pairs well with No Falling Damage).
   - **Moon Jump Multiplier** *(default: 2x; choices: 2x, 3x, 4x, 5x)* - Jump height multiplier when Moon Jump is enabled.
+- **Paintball Mode** *(default: Off)* - All gunfire and explosive grenade blasts/shrapnel leave bright multi-colored GoldenEye-style paint splats on walls, objects, and enemies, clipped cleanly at corners and edges with stretched droplet particles.
+- **Confetti Headshots** *(default: Off)* - Headshot kills burst upward into colorful fluttering confetti and play a spatial party horn heard up to 200m away.
+  - **Party Horn Ignores Occlusion** *(default: On)* - Allows distant Confetti Headshot party horns (up to 200m) to remain audible without wall or terrain muffling.
+- **Kicked in the Nuts Mode** *(default: Off)* - Pitch-shifts all AI dialogue lines (Scavs, PMCs, Raiders, Rogues, and Bosses) so everyone sounds hilariously squeaky.
 
 ---
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.11.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.12.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory so that `RDPrint.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\RDPrint.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.11**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.12**.
 
 ---
 
 ## Changelog
+
+### v4.1.12
+- **New Features — Classic Cheat Modes (`11. Misc`)**:
+  - **Paintball Mode**: All gunfire and explosive grenade blasts/shrapnel leave multi-colored, surface-clipped paint splatters (including wall drips, armor/limb hits, and stretched paint droplet particles) while keeping original bullet impact sounds.
+  - **Confetti Headshots** (with **Party Horn Ignores Occlusion**): Any headshot kill launches an upward burst of colorful fluttering confetti and plays a spatial party horn heard up to 200m away.
+  - **Kicked in the Nuts Mode**: Pitch-shifts all AI dialogue across Scavs, PMCs, Raiders, Rogues, and Bosses while safely restoring pooled audio sources.
+- **Menu & Fixes**:
+  - **Collapsible F12 Sections**: All 11 sections in Configuration Manager now start collapsed and expand/collapse cleanly on click (auto-expanding during search).
+  - **Unlimited Grenades Hotbar Fix**: Fixed thrown bound grenades (`4–9`) hiding their hotbar icon until opening the inventory.
 
 ### v4.1.11
 - **New Features — Movement & Arcade Modes (`5. Movement & Survival` & `11. Misc`)**:
