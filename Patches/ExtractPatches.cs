@@ -77,6 +77,8 @@ namespace RDPrint.DadGamerMode.Patches
             }
         }
 
+        private static readonly FieldInfo ExtractionTimersDictField = AccessTools.Field(typeof(ExtractionTimersPanel), "_timers");
+
         internal static void RefreshInRaid()
         {
             ExfiltrationController controller = ExfiltrationController.Instance;
@@ -97,6 +99,20 @@ namespace RDPrint.DadGamerMode.Patches
             GameUI gameUi = UnityEngine.Object.FindObjectOfType<GameUI>();
             if (game != null && game.GameTimer != null && gameUi != null && gameUi.TimerPanel != null)
             {
+                if (ExtractionTimersDictField != null &&
+                    ExtractionTimersDictField.GetValue(gameUi.TimerPanel) is Dictionary<string, EFT.UI.BattleTimer.ExitTimerPanel> existingTimers)
+                {
+                    foreach (var kvp in existingTimers)
+                    {
+                        if (kvp.Value != null)
+                        {
+                            kvp.Value.Close();
+                            UnityEngine.Object.Destroy(kvp.Value.gameObject);
+                        }
+                    }
+                    existingTimers.Clear();
+                }
+
                 ExfiltrationPoint[] points = controller.EligiblePoints(mainPlayer.Profile);
                 SecretExfiltrationPoint[] secretPoints = controller.SecretEligiblePoints();
                 float seconds = game.GameTimer.EscapeDateTime.HasValue

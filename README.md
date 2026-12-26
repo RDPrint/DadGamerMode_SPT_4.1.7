@@ -10,7 +10,7 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.14**) to configure:
+Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.15**) to configure:
 
 ### 1. Health & Damage
 - **Godmode** *(default: Off)* - Makes you invincible to all damage except fall damage.
@@ -119,14 +119,18 @@ Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.14.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.15.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory so that `RDPrint.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\RDPrint.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.14**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.15**.
 
 ---
 
 ## Changelog
+
+### v4.1.15
+- **Paintball Glass Fix (`11. Misc`)**: Fixed shooting glass leaving paint splat decals floating in mid-air after the glass shatters; glass impacts now burst into colored paint droplets while letting the glass break normally.
+- **Extract Mid-Raid Toggle Fix (`10. Extract`)**: Fixed toggling **Use any extraction point** mid-raid throwing a duplicate dictionary key error in `ExtractionTimersPanel.SetTime` instead of refreshing the extract list cleanly.
 
 ### v4.1.14
 - **Faster Med & Surgery Movement Lock Fix (`1. Health & Damage`)**: Fixed CMS/Surv12 surgery kits and leg splints keeping you locked in place for the normal unscaled duration in the background after the sped-up animation finished, and ensured early cancellation does not consume a charge prematurely. Also synchronized active start/work state timers and per-second heal/energy/hydration rates across medkits, bandages, stimulators, and **Faster Eating & Drinking**.

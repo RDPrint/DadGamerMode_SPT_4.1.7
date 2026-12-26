@@ -422,6 +422,18 @@ namespace RDPrint.DadGamerMode.Features
             _instance.SpawnBulletSplatInternal(position, normal, attachTo, isEnemyBody);
         }
 
+        internal static void SpawnPaintGlassSplash(Vector3 position, Vector3 normal)
+        {
+            if (_instance == null || !dadGamerPlugin.PaintballMode.Value)
+            {
+                return;
+            }
+
+            _instance.EnsurePaintInitialized();
+            Vector3 safeNormal = normal.sqrMagnitude > 0.001f ? normal.normalized : Vector3.up;
+            _instance.EmitPaintDroplets(position, safeNormal, 14, 5.2f);
+        }
+
         internal static void SpawnGrenadePaintCluster(Vector3 position, Vector3 normal)
         {
             if (_instance == null || !dadGamerPlugin.PaintballMode.Value)
