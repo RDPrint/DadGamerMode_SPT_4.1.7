@@ -56,11 +56,10 @@ namespace RDPrint.DadGamerMode.Features
 
         private static ManualLogSource Logger => dadGamerPlugin.Logger;
 
-        internal static void Enable()
+        internal static void Enable(GameWorld gameWorld)
         {
-            if (Singleton<IBotGame>.Instantiated && Singleton<GameWorld>.Instance != null)
+            if (dadGamerPlugin.IsRaid(gameWorld))
             {
-                GameWorld gameWorld = Singleton<GameWorld>.Instance;
                 gameWorld.GetOrAddComponent<PredatorVisionComponent>();
                 Logger?.LogDebug("DadGamerMode: PredatorVisionComponent enabled");
             }

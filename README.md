@@ -10,10 +10,11 @@ This is an updated community fork of **SPT Dad Gamer Mode** updated for **Single
 
 ## Features (F12 Configuration Manager)
 
-Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.15**) to configure:
+Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.1.16**) to configure:
 
 ### 1. Health & Damage
 - **Godmode** *(default: Off)* - Makes you invincible to all damage except fall damage.
+- **No Falling Damage** *(default: Off)* - Removes all falling damage and prevents fall fractures/stuns.
 - **Keep 1 Health** *(default: Off)* - Prevents selected body parts from dropping below 1 HP or being destroyed.
   - **Protected Body Parts** *(default: All; choices: All, Head And Thorax)* - Select which body parts Keep 1 Health protects.
 - **Ignore Headshot Damage** *(default: Off)* - Ignores incoming headshot damage.
@@ -58,7 +59,6 @@ Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.
 ### 5. Movement & Survival
 - **Player Movement Speed** *(default: Off)* - Multiplies your horizontal walking and sprinting speed (changeable mid-raid).
   - **Movement Speed Multiplier** *(default: 2x; choices: 2x, 3x, 4x, 5x)* - Speed preset when Player Movement Speed is enabled.
-- **No Falling Damage** *(default: Off)* - Removes all falling damage.
 - **Infinite Stamina** *(default: Off)* - Stamina and oxygen never drain.
 - **Infinite Energy** *(default: Off)* - Energy never drains so no eating is required.
 - **Infinite Hydration** *(default: Off)* - Hydration never drains so no drinking is required.
@@ -107,7 +107,7 @@ Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.
 - **Launch Mode (Super Ragdoll)** *(default: Off)* - Launches killed enemies backwards and slightly upward with force for comic ragdoll knockback.
   - **Ragdoll Launch Power** *(default: 10x; choices: 2x, 5x, 10x, 20x)* - Ragdoll knockback power when Launch Mode is enabled.
 - **Turbo Fire Rate** *(default: Off)* - Multiplies your weapon full-auto and semi-auto fire rate (changeable mid-raid).
-  - **Fire Rate Multiplier** *(default: 2x; choices: 2x, 3x, 5x)* - Fire rate multiplier when Turbo Fire Rate is enabled.
+  - **Fire Rate Multiplier** *(default: 2x; choices: 2x, 3x, 5x, 10x)* - Fire rate multiplier when Turbo Fire Rate is enabled.
 - **Moon Jump** *(default: Off)* - Multiplies player jump height so you can clear obstacles and rooftops (pairs well with No Falling Damage).
   - **Moon Jump Multiplier** *(default: 2x; choices: 2x, 3x, 4x, 5x)* - Jump height multiplier when Moon Jump is enabled.
 - **Paintball Mode** *(default: Off)* - All gunfire and explosive grenade blasts/shrapnel leave bright multi-colored GoldenEye-style paint splats on walls, objects, and enemies, clipped cleanly at corners and edges with stretched droplet particles.
@@ -119,14 +119,18 @@ Press **F12** in-game and search for **DadGamerMode** (**RDPrint-DadGamerMode 4.
 
 ## Installation
 
-1. Download `DadGamerMode-v4.1.15.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
+1. Download `DadGamerMode-v4.1.16.zip` from the [Releases](https://github.com/RDPrint/DadGamerMode_SPT_4.1.7/releases) page.
 2. Extract the archive into your SPT root directory so that `RDPrint.DadGamerMode.dll` is placed at:
    `BepInEx\plugins\RDPrint.DadGamerMode.dll`
-3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.15**.
+3. Launch the game and press **F12** to configure **RDPrint-DadGamerMode 4.1.16**.
 
 ---
 
 ## Changelog
+
+### v4.1.16
+- **Menu & Misc Updates**: Moved **No Falling Damage** directly under **Godmode** in **1. Health & Damage** (existing `.cfg` settings carry over automatically), and added a `10x` option to **Fire Rate Multiplier** under **Turbo Fire Rate** (`11. Misc`).
+- **Unofficial FIKA Joining-Client / Headless Support**: Updated raid detection so client-side raid components initialize on FIKA joining clients (`ClientNetworkGameWorld`) while keeping **Pause** solo/host-only (see release notes for which features work vs. remain host/SPT-solo only).
 
 ### v4.1.15
 - **Paintball Glass Fix (`11. Misc`)**: Fixed shooting glass leaving paint splat decals floating in mid-air after the glass shatters; glass impacts now burst into colored paint droplets while letting the glass break normally.

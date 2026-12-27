@@ -78,11 +78,10 @@ namespace RDPrint.DadGamerMode.Features
             dadGamerPlugin.NoFallingDamage.SettingChanged -= OnNoFallingDamageChanged;
         }
 
-        internal static void Enable()
+        internal static void Enable(GameWorld gameWorld)
         {
-            if (Singleton<IBotGame>.Instantiated && Singleton<GameWorld>.Instance != null)
+            if (dadGamerPlugin.IsRaid(gameWorld))
             {
-                var gameWorld = Singleton<GameWorld>.Instance;
                 gameWorld.GetOrAddComponent<NoFallingDamageComponent>();
             }
         }

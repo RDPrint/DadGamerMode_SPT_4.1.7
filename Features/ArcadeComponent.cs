@@ -38,11 +38,11 @@ namespace RDPrint.DadGamerMode.Features
 
         private static ManualLogSource Logger => dadGamerPlugin.Logger;
 
-        internal static void Enable()
+        internal static void Enable(GameWorld gameWorld)
         {
-            if (Singleton<IBotGame>.Instantiated && Singleton<GameWorld>.Instance != null)
+            if (dadGamerPlugin.IsRaid(gameWorld))
             {
-                Singleton<GameWorld>.Instance.GetOrAddComponent<ArcadeComponent>();
+                gameWorld.GetOrAddComponent<ArcadeComponent>();
                 Logger?.LogDebug("DadGamerMode: ArcadeComponent enabled");
             }
         }

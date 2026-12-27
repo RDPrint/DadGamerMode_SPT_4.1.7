@@ -81,11 +81,10 @@ namespace RDPrint.DadGamerMode.Features
             }
         }
 
-        public static void Enable()
+        public static void Enable(GameWorld gameWorld)
         {
-            if (Singleton<IBotGame>.Instantiated)
+            if (dadGamerPlugin.IsRaid(gameWorld))
             {
-                var gameWorld = Singleton<GameWorld>.Instance;
                 gameWorld.GetOrAddComponent<MagReloadSpeed>();
             }
         }
